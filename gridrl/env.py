@@ -56,6 +56,7 @@ class GridWorld:
         max_steps: int = C.MAX_STEPS,
         obs_mode: str = "full",
         seed: int | None = None,
+        start_cells: str | list | None = None,
     ):
         # ---- parse the layout ------------------------------------------
         self.layout = tuple(layout)
@@ -86,6 +87,20 @@ class GridWorld:
         self.slip_prob = float(slip_prob)
         self.rewards = dict(C.REWARDS if rewards is None else rewards)
         self.max_steps = int(max_steps)
+
+        # ---- where episodes start --------------------------------------
+        # None:      always the S cell (the original game; used for all training)
+        # "uniform": any floor cell that is not a wall, trap, goal or coin,
+        #            chosen uniformly at random (robustness variant)
+        # list:      an explicit list of (row, col) cells
+        if start_cells is None:
+            self.start_cells = [self.start]
+        elif start_cells == "uniform":
+            self.start_cells = [(r, c) for r in range(self.height) for c in range(self.width)
+                                if (r, c) not in self.walls and (r, c) not in self.traps
+                                and (r, c) != self.goal and (r, c) not in self.coin_bit]
+        else:
+            self.start_cells = [tuple(cell) for cell in start_cells]
 
         # ---- what the agent observes -----------------------------------
         # "full":     the whole state (position + coin mask)   -> Markov
@@ -206,7 +221,11 @@ class GridWorld:
         """Start a new episode and return the first observation."""
         if seed is not None:
             self.rng = np.random.default_rng(seed)
-        self.state = self.start_state
+        if len(self.start_cells) == 1:      # original game: no random draw, so results stay identical
+            self.state = self.encode(*self.start_cells[0], 0)
+        else:
+            r, c = self.start_cells[int(self.rng.integers(len(self.start_cells)))]
+            self.state = self.encode(r, c, 0)
         self.steps = 0
         return self.observe(self.state)
 

@@ -70,6 +70,16 @@ def test_truncation():
     assert not term and trunc
 
 
+def test_start_distribution():
+    env = GridWorld(start_cells="uniform")
+    n_cells = env.height * env.width - len(env.walls) - len(env.traps) - 1 - env.n_coins
+    assert len(env.start_cells) == n_cells == 42
+    starts = {env.decode(env.reset(seed=i))[:2] for i in range(2000)}
+    assert starts == set(env.start_cells)
+    fixed = GridWorld()
+    assert all(fixed.reset(seed=i) == fixed.start_state for i in range(10))
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
