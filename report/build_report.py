@@ -353,7 +353,9 @@ para(
     f"of the optimal value after {EP_AC} episodes, against {EP_Q} for Q-learning. REINFORCE is significantly worse ({pmci('REINFORCE (greedy)', 'mean_return')}): "
     f"only {len(RF_OK)} of {len(RF_RUNS)} runs learn to reach the goal, while the rest converge to a local optimum "
     "that deliberately ends the episode in a trap. Ablations show how the coin bitmask in the state, the reward "
-    "terms and the slip probability shape the learned behaviour.")
+    "terms and the slip probability shape the learned behaviour. In the optional robustness bonus, frozen agents "
+    "are tested on three unseen variants of the game: Value Iteration stays robust, while every learning method "
+    "collapses when episodes start in states it never visited.")
 
 # ---------------------------------------------------------------------------
 # 1. objective and game
@@ -871,6 +873,167 @@ table(["Work package", "Tasks", "Evidence"],
       [3.8, 5.6, 6.6], "Contribution table (individual project).", align_right_from=9)
 
 # ---------------------------------------------------------------------------
+# 8. bonus: robustness
+# ---------------------------------------------------------------------------
+import json as _json
+
+ROB = {(r["method"], r["condition"]): {k: (float(v) if k not in ("method", "condition", "ci_basis") and v != "" else v)
+                                       for k, v in r.items()}
+       for r in read_csv("robustness_summary.csv")}
+ROB_RUNS = read_csv("robustness_runs.csv")
+ORA = {r["condition"]: {k: float(v) for k, v in r.items() if k != "condition"} for r in read_csv("robustness_oracle.csv")}
+FAIL = _json.load(open(os.path.join(RES, "robustness_failures.json")))
+RNAMES = ["Value Iteration", "Q-learning", "SARSA", "Actor-Critic", "REINFORCE"]
+CONDS = list(C.ROBUSTNESS_VARIANTS)
+CLABEL = {"original": "Original", "random_start": "(i) Random start", "slippery": "(ii) Slip 0.3",
+          "no_coin_reward": "(iii) Coin reward 0"}
+
+
+def R(m, c, k):
+    return ROB[(m, c)][k]
+
+
+def run_mean(m, c, k):
+    return float(np.mean([float(r[k]) for r in ROB_RUNS if r["method"] == m and r["condition"] == c]))
+
+
+h1("8. Bonus Challenge: Robustness Under Unseen Environments")
+para("The optional bonus asks whether the trained agents still work when the game changes in ways they never saw "
+     "during training. This is a held-out test, not a second training task: every policy is frozen after training "
+     "on the original game and evaluated unchanged. The code is `robustness.py`; the variants, seeds and episode "
+     "counts are in `gridrl/config.py`; all data are in `results/robustness_*`.")
+h2("8.1 Procedure")
+bullet(f"**(a) Train on the original game.** The policies are exactly those of Section 5: {N_RUNS} independent "
+       "training seeds each for Q-learning, SARSA, the Actor-Critic and REINFORCE, all trained on the original game "
+       "only. Value Iteration is deterministic, so every seed produces the same single policy; it is evaluated once, "
+       "and its confidence intervals are computed over episodes instead of runs.")
+bullet("**(b) Three held-out variants**, each changing one factor (Table below). Observations and actions are "
+       "unchanged, and the variants were never used for training, tuning or re-planning.")
+bullet(f"**(c) Freeze and test.** Each saved final greedy policy plays {C.ROBUSTNESS_EPISODES} fresh episodes per "
+       f"training seed in each of the four conditions (seeds {C.ROBUSTNESS_SEED_OFFSET:,} + 0…"
+       f"{C.ROBUSTNESS_EPISODES - 1}; the bonus asks for at least 100). The 100-step limit and the success "
+       "definition (reaching the goal) are the same everywhere.")
+bullet("**(d) Analysis.** Mean return and success rate with 95% confidence intervals; the change from the original "
+       "game is paired over training seeds (the same policy measured in both conditions). As a reference ceiling, "
+       "not an agent, Value Iteration is re-planned on each variant (the *oracle*).")
+table(["Condition", "What changes", "Everything else"],
+      [["Original", "Nothing: the training game", "—"],
+       ["(i) Random start", "Episodes start on any of the 42 floor cells (not walls, traps, goal or coins), uniformly, "
+        "instead of always at S", "Same dynamics and rewards"],
+       ["(ii) Slip 0.3", "Each move slips sideways with probability 0.3 instead of 0.1", "Same start and rewards"],
+       ["(iii) Coin reward 0", "Coins pay 0 instead of +3", "Same start and dynamics"]],
+      [3.4, 8.4, 4.2], "Held-out test variants (config.ROBUSTNESS_VARIANTS).", font=8.5, align_right_from=9)
+para("For variant (iii) we chose a reward of 0 rather than a smaller reduction on purpose: with coins at +1 the "
+     "optimal route does not change at all (the re-planned oracle still takes both coins), so a frozen policy would "
+     "lose return only by arithmetic, which tests nothing. At 0 the optimal route skips a coin, so a frozen policy "
+     "can actually be wrong.")
+h2("8.2 Results")
+figure("fig13_robustness.png", 16.5, f"Frozen agents on the original game and the three held-out variants "
+       f"({C.ROBUSTNESS_EPISODES} episodes × {N_RUNS} training seeds per condition; Value Iteration: one deterministic "
+       "policy, CI over episodes). Dashed: the oracle re-planned on each variant (reference only).")
+rows = []
+for m in RNAMES:
+    rows.append([m] + [f"{R(m, c, 'mean_return'):.2f} ± {R(m, c, 'ci_return'):.2f}" for c in CONDS])
+rows.append(["Oracle (reference)"] + [f"{ORA[c]['mean_return']:.2f}" for c in CONDS])
+table(["Method"] + [CLABEL[c] for c in CONDS], rows, [3.6, 3.1, 3.1, 3.1, 3.1],
+      "Mean return per episode (mean ± 95% CI).", font=8.5)
+rows = []
+for m in RNAMES:
+    rows.append([m] + [f"{100 * R(m, c, 'mean_success'):.1f} ± {100 * R(m, c, 'ci_success'):.1f}" for c in CONDS])
+rows.append(["Oracle (reference)"] + [f"{100 * ORA[c]['mean_success']:.1f}" for c in CONDS])
+table(["Method"] + [CLABEL[c] for c in CONDS], rows, [3.6, 3.1, 3.1, 3.1, 3.1],
+      "Success rate, % of episodes that reach the goal (mean ± 95% CI).", font=8.5)
+figure("fig14_robustness_change.png", 16, "Change from the original game for each method and variant (± 95% CI; "
+       "paired over training seeds for the learning methods).")
+rows = []
+for m in RNAMES:
+    rows.append([m] + [f"{R(m, c, 'delta_return'):+.2f} / {100 * R(m, c, 'delta_success'):+.1f} pp"
+                       for c in CONDS[1:]])
+table(["Method"] + [CLABEL[c] for c in CONDS[1:]], rows, [3.8, 4.0, 4.0, 4.0],
+      "Change from the original game: return / success rate (pp = percentage points).", font=8.5)
+
+h2("8.3 Which method is most robust?")
+para(f"**Value Iteration is by far the most robust.** Its success rate stays at "
+     f"{100 * R('Value Iteration', 'random_start', 'mean_success'):.1f}% with random starts and "
+     f"{100 * R('Value Iteration', 'slippery', 'mean_success'):.1f}% with triple the slip, and its exact value is "
+     f"within {max(R('Value Iteration', c, 'regret_exact') for c in ('random_start', 'slippery')):.2f} of the "
+     "re-planned oracle in both, even though it was not re-planned. The reason is coverage: Value Iteration computes "
+     "the optimal action for every one of the 512 states, while the learning methods only learn the states they "
+     "actually visited, which in the original game are the states along one route.")
+para(f"**Random starts break every learning method.** Success falls by "
+     f"{-100 * R('Q-learning', 'random_start', 'delta_success'):.0f} (Q-learning), "
+     f"{-100 * R('SARSA', 'random_start', 'delta_success'):.0f} (SARSA) and "
+     f"{-100 * R('Actor-Critic', 'random_start', 'delta_success'):.0f} (Actor-Critic) percentage points. "
+     f"Checked without noise from every start cell, a frozen Q-learning policy reaches the goal from only "
+     f"{100 * R('Q-learning', 'random_start', 'start_coverage'):.0f}% of them on average, SARSA "
+     f"{100 * R('SARSA', 'random_start', 'start_coverage'):.0f}%, the Actor-Critic "
+     f"{100 * R('Actor-Critic', 'random_start', 'start_coverage'):.0f}% and REINFORCE "
+     f"{100 * R('REINFORCE', 'random_start', 'start_coverage'):.0f}%, against 100% for Value Iteration.")
+para(f"**Extra slip costs every method a similar amount of return** (about −4.5 to −5.7), but the learning methods "
+     f"lose more success than Value Iteration: Q-learning {100 * R('Q-learning', 'slippery', 'delta_success'):+.1f} pp, "
+     f"SARSA {100 * R('SARSA', 'slippery', 'delta_success'):+.1f} pp, Actor-Critic "
+     f"{100 * R('Actor-Critic', 'slippery', 'delta_success'):+.1f} pp, Value Iteration "
+     f"{100 * R('Value Iteration', 'slippery', 'delta_success'):+.1f} pp. **Without coin rewards** nobody fails to "
+     "reach the goal (success is unchanged); the loss is a smaller, silent one, described in failure case 3.")
+para(f"**Does the ranking change?** Value Iteration stays first and REINFORCE last in every condition. Among the "
+     f"learners, the order Q-learning, SARSA, Actor-Critic holds on the original game, with slip and without coin "
+     f"rewards, but **flips with random starts**: SARSA earns a much higher return than Q-learning "
+     f"({R('SARSA', 'random_start', 'mean_return'):.2f} vs {R('Q-learning', 'random_start', 'mean_return'):.2f}) "
+     f"even though Q-learning still reaches the goal slightly more often "
+     f"({100 * R('Q-learning', 'random_start', 'mean_success'):.1f}% vs "
+     f"{100 * R('SARSA', 'random_start', 'mean_success'):.1f}%). The failure modes differ: "
+     f"{100 * run_mean('Q-learning', 'random_start', 'mean_truncated'):.0f}% of Q-learning's episodes run into the "
+     f"time limit while bumping into walls (up to 100 × −0.6), whereas SARSA's failures more often end quickly in a "
+     f"trap (trap rate {100 * run_mean('SARSA', 'random_start', 'mean_trap'):.0f}% vs "
+     f"{100 * run_mean('Q-learning', 'random_start', 'mean_trap'):.0f}%, truncation "
+     f"{100 * run_mean('SARSA', 'random_start', 'mean_truncated'):.0f}%), which costs far less return. Which method "
+     "is 'best' under a shift can therefore depend on the metric.")
+
+h2("8.4 Failure cases")
+figure("fig15_failure_cases.png", 17, "Three failure cases. (a, b) Percentage of training seeds whose frozen policy "
+       "reaches the goal (without noise) from each start cell. (c) Under 30% slip, where Q-learning's trap falls "
+       "start, next to its learned route. (d) With worthless coins, the frozen route still detours to coin 3; the "
+       "re-planned oracle does not.")
+qcov = FAIL["random_start_coverage"]["Q-learning"]
+sl = {f["from_cell"][0] * 10 + f["from_cell"][1]: f["falls"] for f in FAIL["trap_falls"]["Q-learning / slippery"]}
+nc = FAIL["no_coin_reward_detours"]
+numbered(f"**Unvisited states after a random start (all learners).** The worst Q-learning run (seed "
+         f"{qcov['worst_seed']}) fails from {len(qcov['worst_seed_failures'])} of 42 start cells; most of those "
+         "episodes loop until the time limit. Figure 15(b) shows the cause: the agent fails even from cells *on its own "
+         "route*, such as (4,5)–(4,7). The state includes the coin mask, and during training those cells were only "
+         "ever reached after collecting coins 2 and 3 (mask 110). Starting there with mask 000 is a state the agent never "
+         "visited, so its Q-values are still zero and the greedy action is an arbitrary default (Up), which often walks "
+         "into a wall forever. The same design choice that makes the state Markov (Section 2.1) also multiplies the "
+         "number of states that must be explored.")
+numbered(f"**A risky corridor under extra slip (Q-learning, SARSA, Actor-Critic).** All three learners take the "
+         f"row-4 corridor that passes beneath two traps. With 30% slip, Q-learning’s trap rate rises from "
+         f"{100 * run_mean('Q-learning', 'original', 'mean_trap'):.1f}% to "
+         f"{100 * run_mean('Q-learning', 'slippery', 'mean_trap'):.1f}%; most falls start from cells (3,6) and (3,4) "
+         f"({sl.get(36, 0)} and {sl.get(34, 0)} falls over all seeds), where a slip has pushed the agent next to the "
+         "traps at (3,7) and (3,3). The route was the right choice when slips were rare, but a frozen policy cannot "
+         "trade a few extra steps for safety the way the re-planned oracle can.")
+numbered(f"**Chasing worthless coins (every method).** With coins worth 0, every frozen agent still collects about "
+         f"{nc['Q-learning']['coins_collected']:.1f} coins per episode, while the oracle takes only "
+         f"{nc['Q-learning']['oracle_coins']:.1f} (the one on its way) and finishes in "
+         f"{nc['Q-learning']['oracle_episode_length']:.1f} instead of {nc['Q-learning']['episode_length']:.1f} steps. "
+         f"Success is unchanged, so this failure is invisible in the success rate, but each agent loses value: the "
+         f"exact regret is {nc['Value Iteration']['exact_regret']:.2f} for Value Iteration and "
+         f"{nc['Q-learning']['exact_regret']:.2f}–{nc['Actor-Critic']['exact_regret']:.2f} for the learners. A policy "
+         "encodes the reward it was trained with; when the reward changes, only re-planning or re-training helps.")
+
+h2("8.5 Reproducibility and limitations")
+para("`python robustness.py` re-creates every number in this section from the saved policies (about 20 seconds), and "
+     "`python make_robustness_figures.py` re-draws Figures 13–15. The variant definitions are "
+     "`config.ROBUSTNESS_VARIANTS`, the evaluation seeds start at `config.ROBUSTNESS_SEED_OFFSET`, and the data are "
+     "saved as `results/robustness_runs.csv` (per seed and condition), `robustness_episodes.npz` (every episode), "
+     "`robustness_summary.csv`, `robustness_oracle.csv` and `robustness_failures.json`.")
+para("Limitations: each variant is tested at one severity level; Value Iteration contributes one deterministic policy, "
+     "so its intervals reflect episode noise only; and the policy-gradient agents are evaluated greedily, as in "
+     "Section 5. The main lesson is that tabular agents generalise only as far as their training data reached: "
+     "exploring more start states (for example, random starts during training) would be the natural fix for the "
+     "biggest failure.")
+
+# ---------------------------------------------------------------------------
 # appendix
 # ---------------------------------------------------------------------------
 h1("Appendix A. How to Run")
@@ -882,6 +1045,8 @@ code_block([
     "python ablations.py            # ablation study (~20 min)",
     "python make_figures.py         # figures/ for this report",
     "python make_videos.py          # media/ training-progress GIF/MP4 videos",
+    "python robustness.py           # bonus: frozen agents on held-out variants (~20 s)",
+    "python make_robustness_figures.py   # bonus figures 13-15",
     "python play.py --method actor_critic   # live demo   (python play.py --human to play)",
 ])
 h1("Appendix B. Videos")
