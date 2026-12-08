@@ -55,3 +55,18 @@ QLEARNING = {"alpha": 0.2, "eps_start": 1.0, "eps_end": 0.05, "eps_decay_frac": 
 SARSA = {"alpha": 0.05, "eps_start": 1.0, "eps_end": 0.05, "eps_decay_frac": 0.6}
 REINFORCE = {"alpha_theta": 0.05, "alpha_w": 0.2, "entropy_beta": 0.02}
 ACTOR_CRITIC = {"alpha_theta": 0.3, "alpha_w": 0.03, "entropy_beta": 0.0}
+
+# --------------------------------------------------------------------------
+# Bonus: robustness under unseen environments (robustness.py)
+# --------------------------------------------------------------------------
+# Agents are trained ONLY on the original game above, then frozen. Each
+# held-out variant changes exactly one factor. The variants are never used
+# for training, tuning or re-planning.
+ROBUSTNESS_VARIANTS = {
+    "original": {},                                          # baseline: the training game
+    "random_start": {"start_cells": "uniform"},              # (i)   start-state distribution
+    "slippery": {"slip_prob": 0.3},                          # (ii)  transition dynamics: 30% slips instead of 10%
+    "no_coin_reward": {"rewards": dict(REWARDS, coin=0.0)},  # (iii) reward schedule: coins pay 0 instead of +3
+}
+ROBUSTNESS_EPISODES = 200            # per training seed per condition (bonus asks for >= 100)
+ROBUSTNESS_SEED_OFFSET = 2_000_000   # fresh evaluation episodes for every condition

@@ -1,0 +1,1549 @@
+{
+  "rankings_by_mean_return": {
+    "original": [
+      "Value Iteration",
+      "Q-learning",
+      "SARSA",
+      "Actor-Critic",
+      "REINFORCE"
+    ],
+    "random_start": [
+      "Value Iteration",
+      "SARSA",
+      "Q-learning",
+      "Actor-Critic",
+      "REINFORCE"
+    ],
+    "slippery": [
+      "Value Iteration",
+      "Q-learning",
+      "SARSA",
+      "Actor-Critic",
+      "REINFORCE"
+    ],
+    "no_coin_reward": [
+      "Value Iteration",
+      "Q-learning",
+      "SARSA",
+      "Actor-Critic",
+      "REINFORCE"
+    ]
+  },
+  "trap_falls": {
+    "Value Iteration / original": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 1
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 1
+      }
+    ],
+    "Q-learning / original": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 21
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 19
+      },
+      {
+        "from_cell": [
+          6,
+          3
+        ],
+        "falls": 2
+      }
+    ],
+    "SARSA / original": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 19
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 19
+      },
+      {
+        "from_cell": [
+          7,
+          4
+        ],
+        "falls": 14
+      }
+    ],
+    "Actor-Critic / original": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 38
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 19
+      },
+      {
+        "from_cell": [
+          2,
+          7
+        ],
+        "falls": 17
+      }
+    ],
+    "REINFORCE / original": [
+      {
+        "from_cell": [
+          6,
+          3
+        ],
+        "falls": 1023
+      },
+      {
+        "from_cell": [
+          4,
+          0
+        ],
+        "falls": 838
+      },
+      {
+        "from_cell": [
+          2,
+          3
+        ],
+        "falls": 404
+      }
+    ],
+    "Value Iteration / random_start": [
+      {
+        "from_cell": [
+          1,
+          6
+        ],
+        "falls": 4
+      },
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 4
+      },
+      {
+        "from_cell": [
+          2,
+          3
+        ],
+        "falls": 1
+      }
+    ],
+    "Q-learning / random_start": [
+      {
+        "from_cell": [
+          6,
+          5
+        ],
+        "falls": 241
+      },
+      {
+        "from_cell": [
+          4,
+          7
+        ],
+        "falls": 237
+      },
+      {
+        "from_cell": [
+          6,
+          0
+        ],
+        "falls": 233
+      }
+    ],
+    "SARSA / random_start": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 228
+      },
+      {
+        "from_cell": [
+          6,
+          5
+        ],
+        "falls": 219
+      },
+      {
+        "from_cell": [
+          6,
+          0
+        ],
+        "falls": 200
+      }
+    ],
+    "Actor-Critic / random_start": [
+      {
+        "from_cell": [
+          4,
+          7
+        ],
+        "falls": 301
+      },
+      {
+        "from_cell": [
+          6,
+          0
+        ],
+        "falls": 263
+      },
+      {
+        "from_cell": [
+          6,
+          5
+        ],
+        "falls": 224
+      }
+    ],
+    "REINFORCE / random_start": [
+      {
+        "from_cell": [
+          6,
+          3
+        ],
+        "falls": 407
+      },
+      {
+        "from_cell": [
+          4,
+          0
+        ],
+        "falls": 263
+      },
+      {
+        "from_cell": [
+          6,
+          0
+        ],
+        "falls": 252
+      }
+    ],
+    "Value Iteration / slippery": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 8
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 7
+      },
+      {
+        "from_cell": [
+          6,
+          6
+        ],
+        "falls": 2
+      }
+    ],
+    "Q-learning / slippery": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 183
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 136
+      },
+      {
+        "from_cell": [
+          6,
+          6
+        ],
+        "falls": 59
+      }
+    ],
+    "SARSA / slippery": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 185
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 108
+      },
+      {
+        "from_cell": [
+          6,
+          6
+        ],
+        "falls": 102
+      }
+    ],
+    "Actor-Critic / slippery": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 230
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 108
+      },
+      {
+        "from_cell": [
+          6,
+          6
+        ],
+        "falls": 87
+      }
+    ],
+    "REINFORCE / slippery": [
+      {
+        "from_cell": [
+          6,
+          3
+        ],
+        "falls": 1027
+      },
+      {
+        "from_cell": [
+          4,
+          0
+        ],
+        "falls": 949
+      },
+      {
+        "from_cell": [
+          2,
+          3
+        ],
+        "falls": 395
+      }
+    ],
+    "Value Iteration / no_coin_reward": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 1
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 1
+      }
+    ],
+    "Q-learning / no_coin_reward": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 21
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 19
+      },
+      {
+        "from_cell": [
+          6,
+          3
+        ],
+        "falls": 2
+      }
+    ],
+    "SARSA / no_coin_reward": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 19
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 19
+      },
+      {
+        "from_cell": [
+          7,
+          4
+        ],
+        "falls": 14
+      }
+    ],
+    "Actor-Critic / no_coin_reward": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 38
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 19
+      },
+      {
+        "from_cell": [
+          2,
+          7
+        ],
+        "falls": 17
+      }
+    ],
+    "REINFORCE / no_coin_reward": [
+      {
+        "from_cell": [
+          6,
+          3
+        ],
+        "falls": 1023
+      },
+      {
+        "from_cell": [
+          4,
+          0
+        ],
+        "falls": 838
+      },
+      {
+        "from_cell": [
+          2,
+          3
+        ],
+        "falls": 404
+      }
+    ]
+  },
+  "random_start_coverage": {
+    "Value Iteration": {
+      "mean_failing_start_cells": 0.0,
+      "worst_seed": 0,
+      "worst_seed_failures": []
+    },
+    "Q-learning": {
+      "mean_failing_start_cells": 27.0,
+      "worst_seed": 2,
+      "worst_seed_failures": [
+        {
+          "start": [
+            0,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            0,
+            5
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            0,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            1,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            1,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            1,
+            7
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            3
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            7
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            3,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            3,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            5
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            7
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            5,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            5,
+            3
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            5,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            5,
+            7
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            6,
+            0
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            6,
+            1
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            3
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            5
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            7
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            7,
+            0
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            7,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            7,
+            3
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            7,
+            4
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            7,
+            5
+          ],
+          "outcome": "loops until time limit"
+        }
+      ]
+    },
+    "SARSA": {
+      "mean_failing_start_cells": 30.85,
+      "worst_seed": 7,
+      "worst_seed_failures": [
+        {
+          "start": [
+            0,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            0,
+            5
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            0,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            1,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            1,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            1,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            1,
+            7
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            3
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            7
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            3,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            3,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            1
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            5
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            7
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            5,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            5,
+            3
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            5,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            5,
+            7
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            6,
+            0
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            6,
+            1
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            3
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            5
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            7
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            7,
+            0
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            7,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            7,
+            3
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            7,
+            4
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            7,
+            5
+          ],
+          "outcome": "loops until time limit"
+        }
+      ]
+    },
+    "Actor-Critic": {
+      "mean_failing_start_cells": 33.45,
+      "worst_seed": 2,
+      "worst_seed_failures": [
+        {
+          "start": [
+            0,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            0,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            0,
+            5
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            0,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            1,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            1,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            1,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            1,
+            7
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            3
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            7
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            3,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            3,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            5
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            7
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            5,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            5,
+            3
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            5,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            5,
+            7
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            6,
+            0
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            6,
+            1
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            3
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            5
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            7
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            7,
+            0
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            7,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            7,
+            3
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            7,
+            4
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            7,
+            5
+          ],
+          "outcome": "loops until time limit"
+        }
+      ]
+    },
+    "REINFORCE": {
+      "mean_failing_start_cells": 37.75,
+      "worst_seed": 0,
+      "worst_seed_failures": [
+        {
+          "start": [
+            0,
+            0
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            0,
+            1
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            0,
+            2
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            0,
+            4
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            0,
+            5
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            0,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            1,
+            0
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            1,
+            2
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            1,
+            4
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            1,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            1,
+            7
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            0
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            2
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            2,
+            3
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            2,
+            4
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            2,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            2,
+            7
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            3,
+            0
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            3,
+            4
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            3,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            0
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            1
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            5
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            4,
+            7
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            5,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            5,
+            3
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            5,
+            4
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            5,
+            7
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            0
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            6,
+            1
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            3
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            6,
+            5
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            6
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            6,
+            7
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            7,
+            0
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            7,
+            2
+          ],
+          "outcome": "loops until time limit"
+        },
+        {
+          "start": [
+            7,
+            3
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            7,
+            4
+          ],
+          "outcome": "trap"
+        },
+        {
+          "start": [
+            7,
+            5
+          ],
+          "outcome": "loops until time limit"
+        }
+      ]
+    }
+  },
+  "no_coin_reward_detours": {
+    "Value Iteration": {
+      "coins_collected": 2.0,
+      "oracle_coins": 1.095,
+      "episode_length": 21.36,
+      "oracle_episode_length": 18.825,
+      "exact_regret": 0.41737991150793263
+    },
+    "Q-learning": {
+      "coins_collected": 2.0,
+      "oracle_coins": 1.095,
+      "episode_length": 21.564500000000002,
+      "oracle_episode_length": 18.825,
+      "exact_regret": 0.474551974539243
+    },
+    "SARSA": {
+      "coins_collected": 2.0065,
+      "oracle_coins": 1.095,
+      "episode_length": 21.224750000000004,
+      "oracle_episode_length": 18.825,
+      "exact_regret": 0.585196268763398
+    },
+    "Actor-Critic": {
+      "coins_collected": 2.058,
+      "oracle_coins": 1.095,
+      "episode_length": 22.003999999999998,
+      "oracle_episode_length": 18.825,
+      "exact_regret": 0.8310425960970287
+    },
+    "REINFORCE": {
+      "coins_collected": 1.4922499999999999,
+      "oracle_coins": 1.095,
+      "episode_length": 13.52,
+      "oracle_episode_length": 18.825,
+      "exact_regret": 10.146427809450845
+    }
+  }
+}
