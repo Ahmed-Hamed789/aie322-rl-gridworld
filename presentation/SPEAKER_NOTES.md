@@ -10,7 +10,7 @@ Hello, I’m Taher Awad. This project designs a small game, frames it as a reinf
 
 ## 2. One game, five learners, one fair comparison
 
-The project has four parts. First, the environment: a slippery 8 by 8 gridworld. Second, five algorithms covering the three required families: Dynamic Programming, Temporal Difference and Policy Gradient. Third, a careful evaluation with 20 independent training runs per method, held-out test episodes and proper statistical tests. Fourth, the deliverables: the report, a live demo, training videos and the public repository.
+The project has four parts. First, the environment: a slippery 8 by 8 gridworld. Second, five algorithms covering the three required families: Dynamic Programming, Temporal Difference and Policy Gradient. Third, a careful evaluation with 20 independent training runs per method, held-out test episodes and proper statistical tests, plus the optional bonus: testing the frozen agents on variants of the game they never saw. Fourth, the deliverables: the report, this presentation, a live demo, training videos and the public repository.
 
 ## 3. Reach the goal, grab coins, don’t fall in
 

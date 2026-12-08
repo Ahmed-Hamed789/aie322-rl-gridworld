@@ -528,7 +528,9 @@ table(["File", "Responsibility"],
        ["tune.py", "Hyper-parameter grid search on separate tuning seeds"],
        ["run_experiments.py", "Main experiment: train, evaluate, test significance, write results"],
        ["ablations.py", "Ablation study (state, reward, stochasticity, budget)"],
+       ["robustness.py", "Bonus: frozen agents on held-out game variants (Section 8)"],
        ["make_figures.py, make_videos.py", "All report figures and training-progress videos"],
+       ["make_robustness_figures.py", "Bonus figures 13–15"],
        ["play.py", "Live demo of a trained agent, or play the game yourself"],
        ["tests/test_env.py", "Environment checks (model probabilities, reachability, step = model)"]],
       [5.6, 10.4], "Repository modules.", align_right_from=9)
@@ -806,7 +808,8 @@ bullet("**Truncation vs termination.** Treating the 100-step time limit as a ter
 h2("6.2 Limitations")
 bullet("Tabular methods only work because the state space is tiny (416 states). A larger or randomised map would need "
        "function approximation (e.g. a neural-network policy or Q-function).")
-bullet("The layout is fixed, so the agents learn this map, not how to play gridworlds in general.")
+bullet("The layout is fixed, so the agents learn this map, not how to play gridworlds in general. Section 8 tests "
+       "this directly: the frozen learners fail badly when episodes start in states they never visited.")
 bullet(f"{N_RUNS} runs per method give tight intervals for the stable methods, but REINFORCE's success probability "
        "is still uncertain (its CI spans about ±20 percentage points).")
 bullet("The hyper-parameter search was a small grid tuned on 3 seeds; other schedules (decaying step sizes, different "
@@ -821,7 +824,10 @@ para("We built a slippery coin-collector gridworld with obstacles, collectibles 
      f"fastest and most robustly. REINFORCE succeeds in only {len(RF_OK)} of {len(RF_RUNS)} runs because its "
      "Monte Carlo advantage estimates make a nearby trap look attractive. Replacing them with the critic's TD error "
      "fixes this. The experiments show that the advantage estimator, the state representation (the coin mask), "
-     "the reward design and exploration matter at least as much as the family of algorithm.")
+     "the reward design and exploration matter at least as much as the family of algorithm. The optional robustness "
+     "study (Section 8) adds a second lesson: frozen on unseen variants of the game, Value Iteration stays close to "
+     "optimal because it planned for every state, while the learning methods only know the states they visited and "
+     "collapse when episodes start elsewhere.")
 h2("References")
 refs = [
     "Barto, A. G., Sutton, R. S., & Anderson, C. W. (1983). Neuronlike adaptive elements that can solve difficult "
@@ -869,7 +875,10 @@ table(["Work package", "Tasks", "Evidence"],
         "tune.py, run_experiments.py, gridrl/stats.py, ablations.py, results/*.csv"],
        ["Visualisation", "Figures, Pygame demo, training-progress videos",
         "make_figures.py, play.py, make_videos.py, figures/, media/"],
-       ["Report & documentation", "This report, README, work log", "report/, README.md, CONTRIBUTION_LOG.md"]],
+       ["Bonus: robustness", "Held-out variants, frozen-policy tests, failure analysis",
+        "robustness.py, make_robustness_figures.py, results/robustness_*, Section 8"],
+       ["Report & documentation", "This report, presentation and speaker notes, README, work log",
+        "report/, presentation/, README.md, CONTRIBUTION_LOG.md"]],
       [3.8, 5.6, 6.6], "Contribution table (individual project).", align_right_from=9)
 
 # ---------------------------------------------------------------------------
