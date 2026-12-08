@@ -53,6 +53,35 @@ Each method is evaluated on the same **200 held-out episodes**. Results are the 
 
 <img src="figures/fig07_pg_runs.png" alt="Every REINFORCE and Actor-Critic run">
 
+## Bonus: robustness under unseen environments
+
+[`robustness.py`](robustness.py) takes the policies trained on the original game (20 seeds per learning method) and **freezes** them. Each is tested unchanged on the original game and on three held-out variants, each changing one factor. Every condition gets 200 episodes per seed, with the same time limit and the same success definition.
+
+| Variant | What changes |
+|---|---|
+| (i) Random start | episodes start on any of 42 floor cells instead of always at S |
+| (ii) Slip 0.3 | moves slip sideways 30% of the time instead of 10% |
+| (iii) Coin reward 0 | coins pay nothing instead of +3 |
+
+Success rate (mean ± 95% CI):
+
+| Method | Original | Random start | Slip 0.3 | Coin reward 0 |
+|---|---|---|---|---|
+| Value Iteration | 99.0 ± 1.4% | 94.5 ± 3.2% | 91.5 ± 3.9% | 99.0 ± 1.4% |
+| Q-learning | 98.9 ± 0.2% | 40.1 ± 2.5% | 89.3 ± 1.9% | 98.9 ± 0.2% |
+| SARSA | 98.0 ± 1.8% | 35.1 ± 5.1% | 84.1 ± 4.7% | 98.0 ± 1.8% |
+| Actor-Critic | 96.9 ± 2.5% | 28.6 ± 2.8% | 83.2 ± 5.8% | 96.9 ± 2.5% |
+| REINFORCE | 37.6 ± 20.0% | 12.7 ± 8.5% | 20.9 ± 11.9% | 37.6 ± 20.0% |
+
+- **Value Iteration is the most robust.** It planned an action for every state, so even unchanged it stays within 0.02 of a re-planned oracle's value.
+- **Random starts break every learning method.** The learners only know states they visited. A cell on their own route, entered with no coins collected yet, is a state they never saw.
+- **Extra slip** pushes Q-learning's trap rate from 1.1% to 10.6% on its corridor next to two traps.
+- **Worthless coins** don't hurt success, but every agent still detours for them.
+
+Full analysis: report Section 8. Data: `results/robustness_*`. Variant settings: `config.ROBUSTNESS_VARIANTS`.
+
+<img src="figures/fig15_failure_cases.png" alt="Failure cases of frozen policies">
+
 ## Watching the agents learn
 
 `make_videos.py` replays the policy saved at checkpoints during training (episodes 0, 10, 25 … 3000) on the same held-out episode. A live learning curve is drawn next to the grid.
@@ -80,6 +109,8 @@ python run_experiments.py       # main experiment, 20 runs per method, + signifi
 python ablations.py             # ablation study -> results/ablations.csv (~20 min)
 python make_figures.py          # report figures -> figures/
 python make_videos.py           # training-progress GIF/MP4 videos -> media/ (needs ffmpeg for MP4)
+python robustness.py            # bonus: frozen agents on held-out variants -> results/robustness_* (~20 s)
+python make_robustness_figures.py   # bonus figures 13-15
 python report/build_report.py   # rebuild the Word report from the results
 ```
 
@@ -104,6 +135,8 @@ gridrl/
 tune.py                  hyper-parameter grid search
 run_experiments.py       main experiment
 ablations.py             state / reward / slip / budget ablations
+robustness.py            bonus: frozen-policy robustness on held-out variants
+make_robustness_figures.py  bonus figures
 make_figures.py          figures/ for the report
 make_videos.py           media/ videos
 play.py                  live demo / human play

@@ -68,22 +68,34 @@ Here are the learned policies. The arrows show the greedy action in each cell be
 
 The requirements ask how reward design, state representation and hyperparameters affect performance, so I ran ablations, each with 20 runs. Panel a: if the agent only sees its position, the problem is no longer Markov, because a coin cell looks the same before and after the coin is taken. Q-learning drops from 12.8 to 8.2 and the Actor-Critic from 12.7 to 3.7, because its critic has to give one value to two very different situations. Panel b: if coins give no reward, the agents mostly ignore them, showing that the reward terms directly set the behaviour. Panel c: more slip hurts every method; the Actor-Critic stays closest to the optimum, while Q-learning becomes unstable because its learning rate was tuned for slip 0.1. Hyperparameter sensitivity is in the report: REINFORCE fails without the entropy bonus, while the Actor-Critic works for every setting I tried.
 
-## 17. Five trained agents, one test episode
+## 17. Do frozen agents survive a game they never saw?
+
+For the optional bonus, the question is whether the trained agents still work when the game changes in ways they never saw. I took the exact policies from the main experiment, trained only on the original game, 20 seeds per learning method, and froze them: no re-training, no fine-tuning, and Value Iteration is not re-planned. Each frozen policy then plays 200 new episodes per seed on the original game and on three variants, each changing one factor: where episodes start, how slippery the floor is, and how much coins are worth. For the reward variant I chose a coin reward of zero on purpose: at +1 the optimal route does not change at all, so that would test nothing.
+
+## 18. Value Iteration stays robust; learners collapse on random starts
+
+Here are the results, with 95 percent confidence intervals; the dashed line is an oracle, Value Iteration re-planned on each variant, shown only as a ceiling. Value Iteration is by far the most robust: even without re-planning it stays within 0.02 of the oracle’s value on random starts and on the slippery floor, because it computed the best action for every state. Random starts break every learning method: success drops by 59 to 68 percentage points. Extra slip costs every method about 5 points of return, but the learners lose more success. With worthless coins nobody fails to reach the goal, so the cost is hidden. The ranking mostly holds, except that with random starts SARSA earns a higher return than Q-learning even though Q-learning succeeds slightly more often: Q-learning’s failures loop until the time limit, while SARSA’s end quickly in a trap.
+
+## 19. Three ways a frozen policy fails
+
+Three concrete failure cases. First, panels a and b: the percentage of seeds whose frozen policy reaches the goal from each start cell. Value Iteration is 100 percent everywhere; Q-learning fails even from cells on its own route, like row 4 on the right. The reason is the coin mask: during training the agent only reached those cells after collecting two coins, so the same cell with no coins is a state it never visited, and its Q-values are still zero. The greedy default action is Up, which often walks into a wall forever. Second, panel c: with 30 percent slip, the learned route along row 4 sits just below two traps, and most falls start from the two circled cells; Q-learning’s trap rate goes from 1.1 to 10.6 percent. Third, panel d: when coins are worth nothing, the frozen route still detours to coin 3, while the re-planned oracle skips it and finishes sooner. The goal is still reached, so this failure is invisible in the success rate.
+
+## 20. Five trained agents, one test episode
 
 This animation shows the five trained agents playing the same held-out test episode. Because the episode seed is the same, the random slips are identical for every agent, so any difference comes from the policies. Here all five reach the goal with two coins; the REINFORCE agent shown is its best run. If there is time, I can also run the live Pygame demo with python play.py, or let someone play the game with the arrow keys using the human flag.
 
-## 18. The Actor-Critic over its lifetime
+## 21. The Actor-Critic over its lifetime
 
 To show how an agent advances over its lifetime, I saved the policy at 14 checkpoints during training and replayed each one on the same held-out episode. At episode 0 the policy is uniform and the agent wanders; within a few hundred episodes it finds the goal, then the route settles through the two coins. The chart on the right tracks the exact value of the policy at each checkpoint against the optimum. The repository has the same video for every method, including a REINFORCE run that ends up in the trap.
 
-## 19. What the project taught me
+## 22. What the project taught me
 
 Four lessons. First, for policy gradient the advantage estimate matters more than anything: REINFORCE with Monte Carlo returns fell into the trap optimum, and switching to the critic’s TD error fixed it. Second, few runs can mislead: with 5 seeds I would have claimed Q-learning beats SARSA, which is not true with 20 runs and proper tests. Third, the state must be Markov, which required the coin mask. Fourth, an implementation detail: when an episode is cut off by the time limit, the learner must still bootstrap, otherwise it learns that running out of time is worth zero.
 
-## 20. Three takeaways
+## 23. Four takeaways
 
 To conclude. With the model, Value Iteration solves the game optimally in milliseconds. Without the model, Q-learning, SARSA and the Actor-Critic all learn near-optimal policies and are statistically tied, with the Actor-Critic learning fastest and being the least sensitive to its settings. REINFORCE fails in 11 of 20 runs, and the comparison with the Actor-Critic shows that the problem is the high-variance Monte Carlo advantage estimate, not the policy itself. The main limitation is that everything is tabular, which only works for a small state space; a bigger or randomised map would need function approximation.
 
-## 21. Questions?
+## 24. Questions?
 
 Thank you. Everything is in the public repository: the code, the report, every figure and the training videos. I’m happy to take questions, or to run the live demo.
