@@ -83,7 +83,7 @@ def fig_robustness(summary):
 def fig_robustness_change(summary):
     variants = [c for c in C.ROBUSTNESS_VARIANTS if c != "original"]
     names = list(ALL_METHODS.values())
-    fig, axes = plt.subplots(1, 2, figsize=(15, 5), gridspec_kw={"wspace": 0.65})
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5), gridspec_kw={"wspace": 0.5})
     for ax, key, scale, unit, lim, title in [
             (axes[0], "success", 100, " pp", 70, "(a) Change in success rate (percentage points)"),
             (axes[1], "return", 1, "", 30, "(b) Change in mean return")]:
