@@ -43,4 +43,4 @@ Each task lists its evidence: the files it produced and the git commit that adde
 | 2026-12-02 | Actor-Critic, 20-run experiments with significance tests, updated figures, videos, ablations and report |
 | 2026-12-02 | Presentation slides and speaker notes |
 | 2026-12-08 | Bonus robustness experiment, report Section 8 and bonus slides |
-| 2026-12-09 | Bonus review fixes (VI seeds, paired CIs, stochastic policies), course-relation section |
+| 2026-12-09 | Bonus review fixes (VI seeds, paired CIs, stochastic policies), course-relation section; external audit fixes (requirements, flowchart, report and slide wording) |

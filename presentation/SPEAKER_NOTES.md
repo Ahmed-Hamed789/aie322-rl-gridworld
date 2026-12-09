@@ -18,7 +18,7 @@ This is the game. The agent starts in the top-left corner and must reach the goa
 
 ## 4. The game as a Markov Decision Process
 
-Here is the formal specification. The state is the agent’s row and column plus a three-bit coin mask, one bit per coin. That gives 512 state indices, of which 416 are reachable. There are four actions. Transitions are stochastic: the intended move happens 90 percent of the time, and the agent slips to each side 5 percent of the time. The episode terminates at the goal or a trap, and is truncated after 100 steps. The coin mask is the important design decision: without it, stepping on a coin cell would sometimes pay and sometimes not, depending on hidden history, and the problem would not be Markov.
+Here is the formal specification. The state is the agent’s row and column plus a three-bit coin mask, one bit per coin. That gives 512 state indices; 416 are valid positions, and 392 of those can actually be reached from the start. There are four actions. Transitions are stochastic: the intended move happens 90 percent of the time, and the agent slips to each side 5 percent of the time. The episode terminates at the goal or a trap, and is truncated after 100 steps. The coin mask is the important design decision: without it, stepping on a coin cell would sometimes pay and sometimes not, depending on hidden history, and the problem would not be Markov.
 
 ## 5. One function drives both play and planning
 
@@ -58,7 +58,7 @@ These are the learning curves, averaged over 20 runs with 95 percent confidence 
 
 ## 14. Why REINFORCE walks into a trap
 
-This figure shows every single run. On the left, REINFORCE: 9 runs reach the goal, but 11 get stuck in the dashed lines, at a policy that walks straight into a trap. The reason is the reward structure combined with Monte Carlo returns. Early on, almost every episode is a long random walk that scores minus 20 to minus 50, while an episode that ends in the nearest trap scores only about minus 10. So the actions that lead into a trap look better than average and get reinforced, and once the softmax is nearly deterministic the gradient vanishes. On the right, the Actor-Critic: all 20 runs succeed. Its critic learns that trap cells are worth minus 10, so stepping into one gives a clearly negative TD error immediately, while moves toward the goal get positive feedback as the goal’s value propagates backwards.
+This figure shows every single run. On the left, REINFORCE: 9 runs reach the goal, but 11 get stuck in the dashed lines, at a policy that walks straight into a trap. The reason is the reward structure combined with Monte Carlo returns. Early on, almost every episode is a long random walk that scores minus 20 to minus 50, while an episode that ends in the nearest trap scores only about minus 10. So the actions that lead into a trap look better than average and get reinforced, and once the softmax is nearly deterministic the gradient vanishes. On the right, the Actor-Critic: all 20 runs succeed. Its critic learns that stepping into a trap costs minus 10, so doing it gives a clearly negative TD error immediately, while moves toward the goal get positive feedback as the goal’s value propagates backwards.
 
 ## 15. Different algorithms, same route
 

@@ -68,7 +68,7 @@ Each frozen policy is tested unchanged on the original game and on three held-ou
 
 | Variant | What changes |
 |---|---|
-| (i) Random start | episodes start on any of 42 floor cells instead of always at S |
+| (i) Random start | episodes start on any of the 42 floor cells (not walls, traps, goal or coins) instead of always at S |
 | (ii) Slip 0.3 | moves slip sideways 30% of the time instead of 10% |
 | (iii) Coin reward 0 | coins pay nothing instead of +3 |
 
