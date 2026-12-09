@@ -28,15 +28,23 @@ def q_from_v(env, V: np.ndarray, gamma: float) -> np.ndarray:
 
 
 def value_iteration(env, gamma: float, theta: float = 1e-8, max_sweeps: int = 10_000,
-                    track_policy_value: bool = True):
+                    track_policy_value: bool = True, init_seed: int | None = None):
     """Run Value Iteration.
+
+    By default V starts at 0. With ``init_seed`` it starts from random values
+    in [-10, 10] drawn with that seed; because the Bellman optimality backup is
+    a contraction, every start converges to the same V*. This gives Value
+    Iteration independent "training seeds" for the robustness experiment.
 
     Returns a dict with the optimal values V, the greedy policy, the Bellman
     residual per sweep, the exact start-state value of the greedy policy after
     each sweep (for convergence plots), per-sweep policy snapshots and the
     wall-clock time spent on the sweeps themselves.
     """
-    V = np.zeros(env.n_states)
+    if init_seed is None:
+        V = np.zeros(env.n_states)
+    else:
+        V = np.random.default_rng(init_seed).uniform(-10.0, 10.0, env.n_states)
     deltas, curve, snapshots = [], [], []
     elapsed = 0.0
     for sweep in range(1, max_sweeps + 1):

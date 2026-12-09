@@ -1,4 +1,53 @@
 {
+  "value_iteration_seeds": {
+    "seeds": 20,
+    "max_abs_V_difference": 7.627498632700735e-09,
+    "sweeps": [
+      70,
+      70,
+      71,
+      71,
+      71,
+      71,
+      71,
+      70,
+      71,
+      71,
+      71,
+      71,
+      70,
+      70,
+      72,
+      71,
+      71,
+      71,
+      70,
+      71
+    ],
+    "actions_differing_from_zero_init_vi": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "identical_policies": 17
+  },
   "rankings_by_mean_return": {
     "original": [
       "Value Iteration",
@@ -34,22 +83,52 @@
       {
         "from_cell": [
           3,
+          4
+        ],
+        "falls": 16
+      },
+      {
+        "from_cell": [
+          6,
           6
         ],
-        "falls": 1
+        "falls": 13
       },
       {
         "from_cell": [
           3,
-          4
+          6
         ],
-        "falls": 1
+        "falls": 8
       }
     ],
     "Q-learning / original": [
       {
         "from_cell": [
           3,
+          4
+        ],
+        "falls": 17
+      },
+      {
+        "from_cell": [
+          6,
+          6
+        ],
+        "falls": 13
+      },
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 9
+      }
+    ],
+    "SARSA / original": [
+      {
+        "from_cell": [
+          6,
           6
         ],
         "falls": 21
@@ -59,30 +138,7 @@
           3,
           4
         ],
-        "falls": 19
-      },
-      {
-        "from_cell": [
-          6,
-          3
-        ],
-        "falls": 2
-      }
-    ],
-    "SARSA / original": [
-      {
-        "from_cell": [
-          3,
-          6
-        ],
-        "falls": 19
-      },
-      {
-        "from_cell": [
-          3,
-          4
-        ],
-        "falls": 19
+        "falls": 17
       },
       {
         "from_cell": [
@@ -98,19 +154,19 @@
           3,
           6
         ],
-        "falls": 38
+        "falls": 40
       },
       {
         "from_cell": [
           3,
           4
         ],
-        "falls": 19
+        "falls": 20
       },
       {
         "from_cell": [
-          2,
-          7
+          6,
+          6
         ],
         "falls": 17
       }
@@ -121,244 +177,14 @@
           6,
           3
         ],
-        "falls": 1023
+        "falls": 1020
       },
       {
         "from_cell": [
           4,
           0
         ],
-        "falls": 838
-      },
-      {
-        "from_cell": [
-          2,
-          3
-        ],
-        "falls": 404
-      }
-    ],
-    "Value Iteration / random_start": [
-      {
-        "from_cell": [
-          1,
-          6
-        ],
-        "falls": 4
-      },
-      {
-        "from_cell": [
-          3,
-          6
-        ],
-        "falls": 4
-      },
-      {
-        "from_cell": [
-          2,
-          3
-        ],
-        "falls": 1
-      }
-    ],
-    "Q-learning / random_start": [
-      {
-        "from_cell": [
-          6,
-          5
-        ],
-        "falls": 241
-      },
-      {
-        "from_cell": [
-          4,
-          7
-        ],
-        "falls": 237
-      },
-      {
-        "from_cell": [
-          6,
-          0
-        ],
-        "falls": 233
-      }
-    ],
-    "SARSA / random_start": [
-      {
-        "from_cell": [
-          3,
-          6
-        ],
-        "falls": 228
-      },
-      {
-        "from_cell": [
-          6,
-          5
-        ],
-        "falls": 219
-      },
-      {
-        "from_cell": [
-          6,
-          0
-        ],
-        "falls": 200
-      }
-    ],
-    "Actor-Critic / random_start": [
-      {
-        "from_cell": [
-          4,
-          7
-        ],
-        "falls": 301
-      },
-      {
-        "from_cell": [
-          6,
-          0
-        ],
-        "falls": 263
-      },
-      {
-        "from_cell": [
-          6,
-          5
-        ],
-        "falls": 224
-      }
-    ],
-    "REINFORCE / random_start": [
-      {
-        "from_cell": [
-          6,
-          3
-        ],
-        "falls": 407
-      },
-      {
-        "from_cell": [
-          4,
-          0
-        ],
-        "falls": 263
-      },
-      {
-        "from_cell": [
-          6,
-          0
-        ],
-        "falls": 252
-      }
-    ],
-    "Value Iteration / slippery": [
-      {
-        "from_cell": [
-          3,
-          6
-        ],
-        "falls": 8
-      },
-      {
-        "from_cell": [
-          3,
-          4
-        ],
-        "falls": 7
-      },
-      {
-        "from_cell": [
-          6,
-          6
-        ],
-        "falls": 2
-      }
-    ],
-    "Q-learning / slippery": [
-      {
-        "from_cell": [
-          3,
-          6
-        ],
-        "falls": 183
-      },
-      {
-        "from_cell": [
-          3,
-          4
-        ],
-        "falls": 136
-      },
-      {
-        "from_cell": [
-          6,
-          6
-        ],
-        "falls": 59
-      }
-    ],
-    "SARSA / slippery": [
-      {
-        "from_cell": [
-          3,
-          6
-        ],
-        "falls": 185
-      },
-      {
-        "from_cell": [
-          3,
-          4
-        ],
-        "falls": 108
-      },
-      {
-        "from_cell": [
-          6,
-          6
-        ],
-        "falls": 102
-      }
-    ],
-    "Actor-Critic / slippery": [
-      {
-        "from_cell": [
-          3,
-          6
-        ],
-        "falls": 230
-      },
-      {
-        "from_cell": [
-          3,
-          4
-        ],
-        "falls": 108
-      },
-      {
-        "from_cell": [
-          6,
-          6
-        ],
-        "falls": 87
-      }
-    ],
-    "REINFORCE / slippery": [
-      {
-        "from_cell": [
-          6,
-          3
-        ],
-        "falls": 1027
-      },
-      {
-        "from_cell": [
-          4,
-          0
-        ],
-        "falls": 949
+        "falls": 834
       },
       {
         "from_cell": [
@@ -368,26 +194,424 @@
         "falls": 395
       }
     ],
-    "Value Iteration / no_coin_reward": [
+    "Actor-Critic (stochastic) / original": [
       {
         "from_cell": [
           3,
           6
         ],
-        "falls": 1
+        "falls": 39
       },
       {
         "from_cell": [
           3,
           4
         ],
-        "falls": 1
+        "falls": 18
+      },
+      {
+        "from_cell": [
+          7,
+          4
+        ],
+        "falls": 18
+      }
+    ],
+    "REINFORCE (stochastic) / original": [
+      {
+        "from_cell": [
+          6,
+          3
+        ],
+        "falls": 986
+      },
+      {
+        "from_cell": [
+          4,
+          0
+        ],
+        "falls": 840
+      },
+      {
+        "from_cell": [
+          2,
+          3
+        ],
+        "falls": 394
+      }
+    ],
+    "Value Iteration / random_start": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 61
+      },
+      {
+        "from_cell": [
+          5,
+          4
+        ],
+        "falls": 54
+      },
+      {
+        "from_cell": [
+          1,
+          6
+        ],
+        "falls": 38
+      }
+    ],
+    "Q-learning / random_start": [
+      {
+        "from_cell": [
+          4,
+          7
+        ],
+        "falls": 384
+      },
+      {
+        "from_cell": [
+          6,
+          0
+        ],
+        "falls": 274
+      },
+      {
+        "from_cell": [
+          6,
+          5
+        ],
+        "falls": 190
+      }
+    ],
+    "SARSA / random_start": [
+      {
+        "from_cell": [
+          6,
+          0
+        ],
+        "falls": 241
+      },
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 216
+      },
+      {
+        "from_cell": [
+          6,
+          5
+        ],
+        "falls": 187
+      }
+    ],
+    "Actor-Critic / random_start": [
+      {
+        "from_cell": [
+          4,
+          7
+        ],
+        "falls": 453
+      },
+      {
+        "from_cell": [
+          6,
+          0
+        ],
+        "falls": 292
+      },
+      {
+        "from_cell": [
+          6,
+          5
+        ],
+        "falls": 167
+      }
+    ],
+    "REINFORCE / random_start": [
+      {
+        "from_cell": [
+          4,
+          7
+        ],
+        "falls": 366
+      },
+      {
+        "from_cell": [
+          6,
+          3
+        ],
+        "falls": 356
+      },
+      {
+        "from_cell": [
+          6,
+          0
+        ],
+        "falls": 302
+      }
+    ],
+    "Actor-Critic (stochastic) / random_start": [
+      {
+        "from_cell": [
+          6,
+          0
+        ],
+        "falls": 297
+      },
+      {
+        "from_cell": [
+          2,
+          7
+        ],
+        "falls": 258
+      },
+      {
+        "from_cell": [
+          1,
+          6
+        ],
+        "falls": 252
+      }
+    ],
+    "REINFORCE (stochastic) / random_start": [
+      {
+        "from_cell": [
+          6,
+          3
+        ],
+        "falls": 433
+      },
+      {
+        "from_cell": [
+          4,
+          0
+        ],
+        "falls": 295
+      },
+      {
+        "from_cell": [
+          2,
+          3
+        ],
+        "falls": 290
+      }
+    ],
+    "Value Iteration / slippery": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 169
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 149
+      },
+      {
+        "from_cell": [
+          6,
+          6
+        ],
+        "falls": 129
+      }
+    ],
+    "Q-learning / slippery": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 167
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 138
+      },
+      {
+        "from_cell": [
+          6,
+          6
+        ],
+        "falls": 136
+      }
+    ],
+    "SARSA / slippery": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 160
+      },
+      {
+        "from_cell": [
+          6,
+          6
+        ],
+        "falls": 149
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 137
+      }
+    ],
+    "Actor-Critic / slippery": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 186
+      },
+      {
+        "from_cell": [
+          6,
+          6
+        ],
+        "falls": 153
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 150
+      }
+    ],
+    "REINFORCE / slippery": [
+      {
+        "from_cell": [
+          6,
+          3
+        ],
+        "falls": 1049
+      },
+      {
+        "from_cell": [
+          4,
+          0
+        ],
+        "falls": 979
+      },
+      {
+        "from_cell": [
+          2,
+          3
+        ],
+        "falls": 370
+      }
+    ],
+    "Actor-Critic (stochastic) / slippery": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 177
+      },
+      {
+        "from_cell": [
+          6,
+          6
+        ],
+        "falls": 158
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 136
+      }
+    ],
+    "REINFORCE (stochastic) / slippery": [
+      {
+        "from_cell": [
+          6,
+          3
+        ],
+        "falls": 991
+      },
+      {
+        "from_cell": [
+          4,
+          0
+        ],
+        "falls": 965
+      },
+      {
+        "from_cell": [
+          2,
+          3
+        ],
+        "falls": 364
+      }
+    ],
+    "Value Iteration / no_coin_reward": [
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 16
+      },
+      {
+        "from_cell": [
+          6,
+          6
+        ],
+        "falls": 13
+      },
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 8
       }
     ],
     "Q-learning / no_coin_reward": [
       {
         "from_cell": [
           3,
+          4
+        ],
+        "falls": 17
+      },
+      {
+        "from_cell": [
+          6,
+          6
+        ],
+        "falls": 13
+      },
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 9
+      }
+    ],
+    "SARSA / no_coin_reward": [
+      {
+        "from_cell": [
+          6,
           6
         ],
         "falls": 21
@@ -397,30 +621,7 @@
           3,
           4
         ],
-        "falls": 19
-      },
-      {
-        "from_cell": [
-          6,
-          3
-        ],
-        "falls": 2
-      }
-    ],
-    "SARSA / no_coin_reward": [
-      {
-        "from_cell": [
-          3,
-          6
-        ],
-        "falls": 19
-      },
-      {
-        "from_cell": [
-          3,
-          4
-        ],
-        "falls": 19
+        "falls": 17
       },
       {
         "from_cell": [
@@ -436,19 +637,19 @@
           3,
           6
         ],
-        "falls": 38
+        "falls": 40
       },
       {
         "from_cell": [
           3,
           4
         ],
-        "falls": 19
+        "falls": 20
       },
       {
         "from_cell": [
-          2,
-          7
+          6,
+          6
         ],
         "falls": 17
       }
@@ -459,21 +660,67 @@
           6,
           3
         ],
-        "falls": 1023
+        "falls": 1020
       },
       {
         "from_cell": [
           4,
           0
         ],
-        "falls": 838
+        "falls": 834
       },
       {
         "from_cell": [
           2,
           3
         ],
-        "falls": 404
+        "falls": 395
+      }
+    ],
+    "Actor-Critic (stochastic) / no_coin_reward": [
+      {
+        "from_cell": [
+          3,
+          6
+        ],
+        "falls": 39
+      },
+      {
+        "from_cell": [
+          3,
+          4
+        ],
+        "falls": 18
+      },
+      {
+        "from_cell": [
+          7,
+          4
+        ],
+        "falls": 18
+      }
+    ],
+    "REINFORCE (stochastic) / no_coin_reward": [
+      {
+        "from_cell": [
+          6,
+          3
+        ],
+        "falls": 986
+      },
+      {
+        "from_cell": [
+          4,
+          0
+        ],
+        "falls": 840
+      },
+      {
+        "from_cell": [
+          2,
+          3
+        ],
+        "falls": 394
       }
     ]
   },
@@ -1512,38 +1759,52 @@
   "no_coin_reward_detours": {
     "Value Iteration": {
       "coins_collected": 2.0,
-      "oracle_coins": 1.095,
-      "episode_length": 21.36,
-      "oracle_episode_length": 18.825,
+      "oracle_coins": 1.103,
+      "episode_length": 21.225,
+      "oracle_episode_length": 18.85425,
       "exact_regret": 0.41737991150793263
     },
     "Q-learning": {
-      "coins_collected": 2.0,
-      "oracle_coins": 1.095,
-      "episode_length": 21.564500000000002,
-      "oracle_episode_length": 18.825,
-      "exact_regret": 0.474551974539243
+      "coins_collected": 1.99925,
+      "oracle_coins": 1.103,
+      "episode_length": 21.481499999999997,
+      "oracle_episode_length": 18.85425,
+      "exact_regret": 0.47455197453924375
     },
     "SARSA": {
-      "coins_collected": 2.0065,
-      "oracle_coins": 1.095,
-      "episode_length": 21.224750000000004,
-      "oracle_episode_length": 18.825,
-      "exact_regret": 0.585196268763398
+      "coins_collected": 2.00525,
+      "oracle_coins": 1.103,
+      "episode_length": 21.121,
+      "oracle_episode_length": 18.85425,
+      "exact_regret": 0.5851962687633983
     },
     "Actor-Critic": {
-      "coins_collected": 2.058,
-      "oracle_coins": 1.095,
-      "episode_length": 22.003999999999998,
-      "oracle_episode_length": 18.825,
-      "exact_regret": 0.8310425960970287
+      "coins_collected": 2.05375,
+      "oracle_coins": 1.103,
+      "episode_length": 21.81625,
+      "oracle_episode_length": 18.85425,
+      "exact_regret": 0.8310425960970284
     },
     "REINFORCE": {
-      "coins_collected": 1.4922499999999999,
-      "oracle_coins": 1.095,
-      "episode_length": 13.52,
-      "oracle_episode_length": 18.825,
+      "coins_collected": 1.49625,
+      "oracle_coins": 1.103,
+      "episode_length": 13.3345,
+      "oracle_episode_length": 18.85425,
       "exact_regret": 10.146427809450845
+    },
+    "Actor-Critic (stochastic)": {
+      "coins_collected": 2.05375,
+      "oracle_coins": 1.103,
+      "episode_length": 21.783500000000004,
+      "oracle_episode_length": 18.85425,
+      "exact_regret": 0.8730344340900732
+    },
+    "REINFORCE (stochastic)": {
+      "coins_collected": 1.4952499999999997,
+      "oracle_coins": 1.103,
+      "episode_length": 13.881499999999999,
+      "oracle_episode_length": 18.85425,
+      "exact_regret": 10.21773752540346
     }
   }
 }

@@ -69,4 +69,4 @@ ROBUSTNESS_VARIANTS = {
     "no_coin_reward": {"rewards": dict(REWARDS, coin=0.0)},  # (iii) reward schedule: coins pay 0 instead of +3
 }
 ROBUSTNESS_EPISODES = 200            # per training seed per condition (bonus asks for >= 100)
-ROBUSTNESS_SEED_OFFSET = 2_000_000   # fresh evaluation episodes for every condition
+ROBUSTNESS_SEED_OFFSET = 2_000_000   # training seed k plays episodes OFFSET + 1000*k + 0..199, the same block in every condition
