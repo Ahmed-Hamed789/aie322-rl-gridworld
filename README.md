@@ -55,7 +55,16 @@ Each method is evaluated on the same **200 held-out episodes**. Results are the 
 
 ## Bonus: robustness under unseen environments
 
-[`robustness.py`](robustness.py) takes the policies trained on the original game (20 seeds per learning method) and **freezes** them. Each is tested unchanged on the original game and on three held-out variants, each changing one factor. Every condition gets 200 episodes per seed, with the same time limit and the same success definition.
+[`robustness.py`](robustness.py) takes the policies trained on the original game and **freezes** them. Each method has 20 training seeds:
+
+- **Learning methods:** the 20 runs from the main experiment.
+- **Value Iteration:** 20 runs, each from a different seeded random initial V (`value_iteration(init_seed=k)`). All 20 converge to the same V\*, and 17 give the identical policy.
+
+Each frozen policy is tested unchanged on the original game and on three held-out variants, each changing one factor:
+
+- **Episodes:** seed *k* plays its own block of 200 episodes, the same block in every condition, so changes are paired. The time limit and the success definition are the same everywhere.
+- **Policy-gradient agents:** tested both greedily and with the stochastic policy they learned.
+- **Reference ceiling:** Value Iteration re-planned on each variant (the oracle), not an agent.
 
 | Variant | What changes |
 |---|---|
@@ -63,20 +72,25 @@ Each method is evaluated on the same **200 held-out episodes**. Results are the 
 | (ii) Slip 0.3 | moves slip sideways 30% of the time instead of 10% |
 | (iii) Coin reward 0 | coins pay nothing instead of +3 |
 
-Success rate (mean ± 95% CI):
+Success rate (mean ± 95% CI over 20 seeds):
 
 | Method | Original | Random start | Slip 0.3 | Coin reward 0 |
 |---|---|---|---|---|
-| Value Iteration | 99.0 ± 1.4% | 94.5 ± 3.2% | 91.5 ± 3.9% | 99.0 ± 1.4% |
-| Q-learning | 98.9 ± 0.2% | 40.1 ± 2.5% | 89.3 ± 1.9% | 98.9 ± 0.2% |
-| SARSA | 98.0 ± 1.8% | 35.1 ± 5.1% | 84.1 ± 4.7% | 98.0 ± 1.8% |
-| Actor-Critic | 96.9 ± 2.5% | 28.6 ± 2.8% | 83.2 ± 5.8% | 96.9 ± 2.5% |
-| REINFORCE | 37.6 ± 20.0% | 12.7 ± 8.5% | 20.9 ± 11.9% | 37.6 ± 20.0% |
+| Value Iteration | 99.1 ± 0.3% | 94.0 ± 1.0% | 88.4 ± 0.9% | 99.1 ± 0.3% |
+| Q-learning | 98.9 ± 0.4% | 39.8 ± 2.5% | 87.7 ± 1.9% | 98.9 ± 0.4% |
+| SARSA | 97.9 ± 1.6% | 33.8 ± 5.5% | 82.3 ± 4.2% | 97.9 ± 1.6% |
+| Actor-Critic | 96.8 ± 2.0% | 26.6 ± 3.6% | 79.7 ± 5.2% | 96.8 ± 2.0% |
+| REINFORCE | 38.0 ± 20.2% | 11.8 ± 7.5% | 22.1 ± 12.2% | 38.0 ± 20.2% |
+| Actor-Critic (stochastic) | 96.6 ± 2.1% | 30.9 ± 2.2% | 79.5 ± 5.2% | 96.6 ± 2.1% |
+| REINFORCE (stochastic) | 37.8 ± 20.1% | 15.2 ± 6.2% | 21.5 ± 11.9% | 37.8 ± 20.1% |
 
-- **Value Iteration is the most robust.** It planned an action for every state, so even unchanged it stays within 0.02 of a re-planned oracle's value.
-- **Random starts break every learning method.** The learners only know states they visited. A cell on their own route, entered with no coins collected yet, is a state they never saw.
-- **Extra slip** pushes Q-learning's trap rate from 1.1% to 10.6% on its corridor next to two traps.
-- **Worthless coins** don't hurt success, but every agent still detours for them.
+- **Value Iteration is the most robust.** It planned an action for every state. Even frozen, it matches the re-planned oracle within its confidence interval, with exact regret ≤ 0.02.
+- **Random starts break every learning method.** The learners only know the states they visited. A cell on their own route, entered with no coins collected yet, is a state they never saw.
+  - Greedy policies then loop on a default action until the time limit.
+  - Stochastic policies wander at random. That ends sooner, usually in a trap, so it costs less return.
+- **Extra slip** pushes Q-learning's trap rate from 1.0% to 12.2%. Slips knock it off its row-4 route into cells beside two traps.
+- **Worthless coins** don't hurt success. Every method except REINFORCE still detours for them; the exact regret is 0.4–0.8.
+- **The ranking changes once:** with random starts, SARSA earns a higher return than Q-learning, though Q-learning reaches the goal more often.
 
 Full analysis: report Section 8. Data: `results/robustness_*`. Variant settings: `config.ROBUSTNESS_VARIANTS`.
 
@@ -109,7 +123,7 @@ python run_experiments.py       # main experiment, 20 runs per method, + signifi
 python ablations.py             # ablation study -> results/ablations.csv (~20 min)
 python make_figures.py          # report figures -> figures/
 python make_videos.py           # training-progress GIF/MP4 videos -> media/ (needs ffmpeg for MP4)
-python robustness.py            # bonus: frozen agents on held-out variants -> results/robustness_* (~20 s)
+python robustness.py            # bonus: frozen agents on held-out variants -> results/robustness_* (~35 s)
 python make_robustness_figures.py   # bonus figures 13-15
 python report/build_report.py   # rebuild the Word report from the results
 ```

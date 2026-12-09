@@ -29,6 +29,7 @@ Each task lists its evidence: the files it produced and the git commit that adde
 | 19 | Re-ran the ablations with 20 runs and the Actor-Critic. Updated the report, README and this log. | 3.5, 4 | `ablations.py`, `results/ablations.csv`, `report/`, `README.md` | `e15562e`, `4c1e5a2`, `441ea8f` |
 | 20 | Made the presentation (21 slides, extended to 24 with the bonus in row 21) with speaker notes for the oral discussion. | 5.3, presentation | `presentation/AIE322_RL_Gridworld_Slides.pdf`, `presentation/SPEAKER_NOTES.md` | `a6026f8` |
 | 21 | Bonus: tested frozen policies on three held-out variants (random start, 30% slip, zero coin reward). Wrote the analysis, figures, report Section 8 and three bonus slides. | Bonus 6a–6e | `robustness.py`, `make_robustness_figures.py`, `gridrl/env.py` (start distribution), `config.ROBUSTNESS_VARIANTS`, `results/robustness_*`, `figures/fig13–fig15`, report Section 8 | `21ad4ba`, `6bc188e`, `bf20f68`, `a0ca758` |
+| 22 | Strengthened the bonus after an independent review against the spec. Value Iteration now has 20 seeded runs. Each seed plays its own episode block in every condition. Stochastic policy-gradient policies are evaluated, and every change has a paired CI plus an exact-regret table. Added report Section 6.4 linking the work to the course lectures. | Bonus 6a–6e, report | `gridrl/agents/value_iteration.py`, `robustness.py`, `results/robustness_*`, `figures/fig13–fig15`, report Sections 6.4 and 8 | `e8a7ced`, `0736130`, `d991ff2` |
 
 ## Timeline
 
@@ -42,3 +43,4 @@ Each task lists its evidence: the files it produced and the git commit that adde
 | 2026-12-02 | Actor-Critic, 20-run experiments with significance tests, updated figures, videos, ablations and report |
 | 2026-12-02 | Presentation slides and speaker notes |
 | 2026-12-08 | Bonus robustness experiment, report Section 8 and bonus slides |
+| 2026-12-09 | Bonus review fixes (VI seeds, paired CIs, stochastic policies), course-relation section |
