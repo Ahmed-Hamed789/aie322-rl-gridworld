@@ -136,10 +136,10 @@ def fig_transition_diagram(env):
 
 
 def fig_flowchart():
-    fig, ax = plt.subplots(figsize=(7.2, 9.4))
+    fig, ax = plt.subplots(figsize=(7.7, 9.4))
     ax.set_axis_off()
     ax.grid(False)
-    ax.set_xlim(0.3, 10.2)
+    ax.set_xlim(0.3, 10.9)
     ax.set_ylim(0, 13.2)
 
     def box(x, y, text, w=5.7, h=0.62, kind="proc"):
@@ -160,7 +160,7 @@ def fig_flowchart():
     X = 4.2
     box(X, 12.7, "reset(): agent on S, coin_mask = 000, t = 0", kind="term")
     box(X, 11.75, "Agent chooses action a in {Up, Right, Down, Left}")
-    box(X, 10.8, "Sample direction: a (p=0.90), left of a (0.05), right of a (0.05)")
+    box(X, 10.8, "Sample direction: a (p=0.90), left of a (0.05), right of a (0.05)", w=6.5)
     box(X, 9.85, "reward = -0.1 (step cost); target = neighbour cell")
     box(X, 8.75, "target is wall / border?", w=4.2, kind="dec")
     box(8.75, 8.75, "stay in place\nreward += -0.5", w=2.6, h=0.8)
@@ -188,9 +188,11 @@ def fig_flowchart():
     arrow((X + 1.6, 6.25), (8.75 - 1.3, 6.25), "yes", lx=-0.4, ly=0.12)
     arrow((X, 5.72), (X, 5.53), "no", lx=0.12)
     arrow((X + 1.6, 5.0), (8.75 - 1.3, 5.0), "yes", lx=-0.4, ly=0.12)
-    arrow((8.75, 5.85), (8.3, 5.4))
     arrow((X, 4.47), (X, 4.16), "no", lx=0.12)
-    arrow((8.75, 4.6), (X + 2.88, 3.95))
+    # both terminal boxes join one line into "t = t + 1": Goal along the right edge, Trap straight down
+    ax.plot([8.75 + 1.35, 10.55, 10.55], [6.25, 6.25, 3.85], color=INK_2, lw=1)
+    ax.plot([8.75, 8.75], [4.55, 3.85], color=INK_2, lw=1)
+    arrow((10.55, 3.85), (X + 2.9, 3.85))
     arrow((X, 3.54), (X, 3.21))
     arrow((X, 2.59), (X, 2.28))
     arrow((X, 1.22), (X, 0.86), "yes", lx=0.12)
@@ -462,13 +464,17 @@ def fig_ablations(abl):
                hatch=None if k == 0 else "////", alpha=1.0 if k == 0 else 0.55)
         ax.errorbar(xs, vals, yerr=sds, fmt="none", ecolor=INK, elinewidth=1, capsize=2)
         for xi, v in zip(xs, vals):
-            ax.text(xi, max(v, 0) + 0.5, f"{v:.1f}", ha="center", fontsize=7)
+            # label sits just right of the error bar so the bar never cuts through it
+            ax.text(xi + 0.03, max(v, 0) + 0.35, f"{v:.1f}", ha="left", va="bottom", fontsize=7,
+                    bbox=dict(fc=SURFACE, ec="none", pad=0.4))
     ax.axhline(0, color=INK_2, lw=0.8)
     ax.set_xticks(np.arange(len(methods)))
     ax.set_xticklabels([NAME[m] for m in methods], fontsize=8)
+    ax.set_ylim(top=20)
     handles = [Rectangle((0, 0), 1, 1, fc="#b9b8b3", ec=SURFACE),
                Rectangle((0, 0), 1, 1, fc="#b9b8b3", ec=SURFACE, hatch="////", alpha=0.55)]
-    ax.legend(handles, ["full state (position + coin mask)", "position only"], fontsize=7.5, loc="lower left")
+    ax.legend(handles, ["full state (position + coin mask)", "position only"], fontsize=7.5, loc="upper center",
+              ncol=2, framealpha=1)
     ax.set_ylabel("Avg. evaluation return")
     ax.set_title("(a) State representation (mean, error bars: sd over runs)", fontsize=9.5)
     ax.grid(axis="x", visible=False)

@@ -139,7 +139,14 @@ def h2(text):
 
 def equation(text, label=None):
     p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    if label:
+        # equation centred on the text block, number flush right (text width 21 − 2 × 2.3 = 16.4 cm)
+        from docx.enum.text import WD_TAB_ALIGNMENT
+        p.paragraph_format.tab_stops.add_tab_stop(Cm(8.2), WD_TAB_ALIGNMENT.CENTER)
+        p.paragraph_format.tab_stops.add_tab_stop(Cm(16.4), WD_TAB_ALIGNMENT.RIGHT)
+        p.add_run("\t")
+    else:
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = p.add_run(text)
     run.font.name = "Cambria Math"
     run._element.rPr.rFonts.set(qn("w:eastAsia"), "Cambria Math")
@@ -311,8 +318,10 @@ def fmt_p(p):
 
 def sig_text(metric, a, b, scale=1.0, unit=""):
     t = sig(metric, a, b)
+    p = fmt_p(t['p_holm'])
+    p = p if p.startswith("<") else f"= {p}"
     return (f"difference {t['diff'] * scale:+.2f}{unit} (95% CI {t['ci_low'] * scale:+.2f} to "
-            f"{t['ci_high'] * scale:+.2f}), Holm-adjusted p = {fmt_p(t['p_holm'])}")
+            f"{t['ci_high'] * scale:+.2f}), Holm-adjusted p {p}")
 
 
 def episodes_to(method, frac=0.95):
@@ -390,7 +399,9 @@ para("A state is the tuple **s = (row, col, m)** where *m* is a 3-bit **coin mas
      "already been collected. The mask is needed to make the state Markov: whether stepping on a coin cell is "
      "rewarded depends on the past, and the mask summarises exactly that part of the history. The tuple is "
      "encoded as one integer, s = (row · 8 + col) · 8 + m, giving 8 · 8 · 8 = **512** state indices, of which "
-     "**416** are reachable (the agent can never stand inside a wall) and 56 are terminal (goal or trap cells). "
+     "**416** are valid (the agent can never stand inside a wall) and 56 are terminal (goal or trap cells). "
+     "Of the valid states, 392 can actually be reached from S; the other 24 are combinations such as standing on "
+     "a coin cell with that coin's bit still unset, which cannot happen because entering the cell collects the coin. "
      "Figure 2(b) shows how the coin-mask part of the state evolves.")
 h2("2.2 Actions")
 para("Four discrete actions are available in every state: **A = {Up, Right, Down, Left}** (indices 0–3).")
@@ -412,8 +423,8 @@ table(["Event", "Reward", "Purpose"],
        ["Reaching the goal (terminal)", f"{C.REWARDS['goal']:+.0f}", "Main objective"],
        ["Falling into a trap (terminal)", f"{C.REWARDS['trap']:+.0f}", "Obstacle the agent must avoid"]],
       [6.5, 2.2, 7.3], "Reward design (identical for every method).")
-para("The maximum possible undiscounted return is 10 + 3 · 3 − 0.1 · (path length), roughly 16–17 when all "
-     "three coins are collected without slipping.")
+para("The maximum possible undiscounted return is 10 + 3 · 3 − 0.1 · (path length). Without slipping, the "
+     "shortest route that collects all three coins takes 28 steps, so the best achievable return is 16.2.")
 h2("2.5 Termination")
 bullet("**Terminated**: the agent enters the goal or a trap.")
 bullet(f"**Truncated**: {C.MAX_STEPS} steps have passed without termination (time limit).")
@@ -532,13 +543,17 @@ table(["File", "Responsibility"],
        ["make_figures.py, make_videos.py", "All report figures and training-progress videos"],
        ["make_robustness_figures.py", "Bonus figures 13–15"],
        ["play.py", "Live demo of a trained agent, or play the game yourself"],
-       ["tests/test_env.py", "Environment checks (model probabilities, reachability, step = model)"]],
+       ["tests/test_env.py", "Environment checks (model probabilities, reachability, step = model)"],
+       ["report/build_report.py", "Builds this report from the saved results (every number is read from results/)"]],
       [5.6, 10.4], "Repository modules.", align_right_from=9)
 h2("4.2 Training protocol")
 bullet(f"Same environment, reward design, γ = {C.GAMMA} and {C.MAX_STEPS}-step limit for every method.")
 bullet(f"Q-learning, SARSA, REINFORCE and Actor-Critic: {C.TRAIN_EPISODES:,} training episodes per run, "
        f"**{N_RUNS} independent runs** (seeds 0–{N_RUNS - 1}). Training episode i of run k uses environment seed "
-       "1000·k + i, so the runs see different random slips and make different exploration choices.")
+       "1000·k + i, and the agent's own random generator (exploration, action sampling) is seeded with k. With "
+       f"{C.TRAIN_EPISODES:,} episodes the environment-seed ranges of neighbouring runs partly overlap, but because the "
+       "agents act differently from the first episode on, the runs follow different trajectories. Tuning, "
+       "evaluation and robustness seeds are disjoint from every training seed.")
 bullet(f"Value Iteration is deterministic, so it is run once for the results; it is repeated {N_RUNS} times only "
        "to measure its run time.")
 bullet("Training time counts only the algorithm itself; the extra logging used for the convergence curves is "
@@ -569,7 +584,7 @@ para("`play.py` opens a Pygame window that replays a trained agent (or lets a hu
      "showing the policy arrows for the current coin mask, the agent's trail and live counters. `make_videos.py` "
      "records the **training progress** of every method: the policy saved at checkpoints during training (episodes "
      "0, 10, 25, …, 3000; sweeps 1, 2, 5, … for Value Iteration) plays the same held-out episode next to a mini "
-     "learning curve, so the agent's improvement over its lifetime can be watched (media/*.gif, media/*.mp4). A "
+     "learning curve, so the agent's improvement over its lifetime can be watched (`media/*.gif`, `media/*.mp4`). A "
      "side-by-side video compares the five final agents.")
 
 # ---------------------------------------------------------------------------
@@ -590,8 +605,8 @@ bullet("In addition, **V^π(s₀)**, the exact expected *discounted* return of a
 h2("5.2 Statistical analysis")
 para(f"The unit of analysis is **one training run**. Each run is summarised by its average over the "
      f"{C.EVAL_EPISODES} evaluation episodes, giving {N_RUNS} independent values per method. We report their mean "
-     f"with a **95% confidence interval** (Student t, {N_RUNS - 1} degrees of freedom), plus the sample standard "
-     "deviation and the range. Methods are compared with **Welch's t-test** (Welch, 1947), which does not assume "
+     f"with a **95% confidence interval** (Student t, {N_RUNS - 1} degrees of freedom); the sample standard "
+     "deviation and the range are saved in `results/summary.csv` and quoted in the text where they matter. Methods are compared with **Welch's t-test** (Welch, 1947), which does not assume "
      "equal variances; this matters here because REINFORCE's spread is about 30 times larger than Q-learning's. "
      "We run seven planned comparisons per metric and correct their p-values with the **Holm–Bonferroni** method "
      "(Holm, 1979). A difference is called significant when the adjusted p < 0.05. The evaluation episodes within "
@@ -677,7 +692,8 @@ bullet("**REINFORCE** credits every action in an episode with that episode's who
        "gradient pushes the policy toward the trap. Once the policy is nearly deterministic, the score function "
        "onehot(a) − π is close to zero and it cannot escape.")
 bullet("**The Actor-Critic** judges each action locally with the TD error δ = r + γw(s′) − w(s). After a few "
-       "episodes the critic knows that trap cells are worth −10 and that cells near the goal are worth more. "
+       "episodes the critic knows that stepping into a trap costs −10 (the trap itself, being terminal, has "
+       "value 0) and that cells near the goal are worth more. "
        "Stepping into a trap then gives a clearly negative δ, while moving toward the goal gives a positive one. "
        "The critic propagates the goal's value backward one step at a time, as in TD learning, so the actor gets "
        "useful feedback long before it has ever reached the goal reliably.")
@@ -715,7 +731,8 @@ para("Q-learning and SARSA are insensitive to α between 0.05 and 0.2 but break 
      "in the stochastic environment make Q-values oscillate (SARSA is hit hardest because its target depends on the "
      "exploratory next action). REINFORCE is far more sensitive: with β = 0 it never reaches the goal reliably, and "
      "α_θ and β interact strongly. The Actor-Critic reaches V(s₀) ≈ 11 for all nine combinations of actor and critic "
-     "step sizes, without any entropy bonus. It is the most robust of the learning methods.")
+     "step sizes, without any entropy bonus. It is the least sensitive to its hyper-parameters of all the learning "
+     "methods (robustness to changes in the game itself is a different question, studied in Section 8).")
 figure("fig12_ablations.png", 17, f"Ablations ({N_RUNS} runs per setting for the learning methods; error bars: sd). "
        "(a) Removing the coin mask from the state. (b) Changing one reward term at a time (policies evaluated with "
        "the original reward). (c) Increasing the slip probability.")
@@ -821,7 +838,7 @@ para("We built a slippery coin-collector gridworld with obstacles, collectibles 
      f"shared protocol with {N_RUNS} runs per method and proper statistical tests. With the model available, Value "
      "Iteration solves the game optimally in milliseconds. Without it, Q-learning, SARSA and the Actor-Critic all "
      "learn near-optimal policies that are statistically indistinguishable from each other; the Actor-Critic learns "
-     f"fastest and most robustly. REINFORCE succeeds in only {len(RF_OK)} of {len(RF_RUNS)} runs because its "
+     f"fastest and is the least sensitive to its hyper-parameters. REINFORCE succeeds in only {len(RF_OK)} of {len(RF_RUNS)} runs because its "
      "Monte Carlo advantage estimates make a nearby trap look attractive. Replacing them with the critic's TD error "
      "fixes this. The experiments show that the advantage estimator, the state representation (the coin mask), "
      "the reward design and exploration matter at least as much as the family of algorithm. The optional robustness "
@@ -941,9 +958,13 @@ bullet(f"**(a) Train on the original game, {N_RUNS} seeds per method.** Q-learni
        f"only. Value Iteration is planned {VIC['seeds']} times on the original game's model, each run starting from "
        "different seeded random values V₀ ∈ [−10, 10]. All runs converge to the same V∗ (largest difference "
        f"{VIC['max_abs_V_difference']:.0e}, {min(VIC['sweeps'])}–{max(VIC['sweeps'])} sweeps); {VIC['identical_policies']} "
-       f"of {VIC['seeds']} give exactly the policy of Section 5, and the others differ in one state where two actions are "
-       "tied, so Value Iteration is evaluated on the same footing as the learners.")
-bullet("**(b) Three held-out variants**, each changing one factor (table below). Observations and actions are "
+       f"of {VIC['seeds']} give exactly the policy of Section 5. The other {VIC['seeds'] - VIC['identical_policies']} "
+       "differ in a single state, (row 0, col 7, mask 000), where Down and Left are exactly tied; that state means "
+       "standing on coin 1 without having collected it, which can never occur, because entering the cell collects the "
+       "coin. All 20 Value Iteration runs therefore act identically in every reachable state, in every condition, and "
+       "their confidence intervals below measure only the variation between the 20 episode blocks. Value Iteration is "
+       "still evaluated on the same footing as the learners: 20 runs, each on its own block.")
+bullet(f"**(b) Three held-out variants**, each changing one factor (Table {tab_no[0] + 1}). Observations and actions are "
        "unchanged. The variants were never used to train, tune or re-plan any of these agents. (The ablation study of "
        "Section 5.8 also trained *separate* agents with 30% slip and with zero coin reward; those agents are not used "
        "anywhere in this section and influenced no hyper-parameter or policy evaluated here.)")
@@ -967,9 +988,13 @@ table(["Condition", "What changes", "Everything else"],
 para("For variant (iii) we chose a reward of 0 rather than a smaller reduction on purpose: with coins at +1 the "
      "optimal route does not change at all (the re-planned oracle still takes both coins), so a frozen policy would "
      "lose return only by arithmetic, which tests nothing. At 0 the optimal route skips a coin, so a frozen policy "
-     "can actually be wrong; the exact regret against the oracle (Table below) measures how wrong.")
+     f"can actually be wrong; the exact regret against the oracle (Table {tab_no[0] + 4}) measures how wrong.")
 h2("8.2 Results")
-para(f"Note that the 'Original' column uses the fresh episode blocks of this section, so it differs slightly from "
+para(f"Figure {fig_no[0] + 1} and Tables {tab_no[0] + 1}–{tab_no[0] + 2} give the mean return and success rate in "
+     f"each condition, Figure {fig_no[0] + 2} and Table {tab_no[0] + 3} the paired change from the original game, and "
+     f"Table {tab_no[0] + 4} the exact expected values and regret. Rows named Actor-Critic and REINFORCE are the greedy "
+     "policies, as in Section 5; the stochastic rows sample from the learned softmax policy. "
+     f"Note that the 'Original' column uses the fresh episode blocks of this section, so it differs slightly from "
      f"Section 5 (for example Value Iteration {R('Value Iteration', 'original', 'mean_return'):.2f} here vs "
      f"{S('Value Iteration', 'mean_return'):.2f} there); both are unbiased estimates of the same quantity.")
 figure("fig13_robustness.png", 16.5, f"Frozen agents (greedy policies) on the original game and the three held-out "
@@ -1056,7 +1081,10 @@ para(f"**Does the ranking change?** Value Iteration stays first and REINFORCE la
      f"while bumping into walls (up to 100 × −0.6), whereas SARSA's failures more often end quickly in a trap (trap "
      f"rate {100 * R('SARSA', 'random_start', 'mean_trap'):.0f}% vs {100 * R('Q-learning', 'random_start', 'mean_trap'):.0f}%, "
      f"truncation {100 * R('SARSA', 'random_start', 'mean_truncated'):.0f}%), which costs far less return. Which "
-     "method is 'best' under a shift can therefore depend on the metric.")
+     "method is 'best' under a shift can therefore depend on the metric. The same holds for how a policy is executed: "
+     f"run stochastically, the Actor-Critic ({R('Actor-Critic (stochastic)', 'random_start', 'mean_return'):.2f} "
+     f"± {R('Actor-Critic (stochastic)', 'random_start', 'ci_return'):.2f}) earns a higher return with random starts "
+     "than both SARSA and Q-learning, and moves from fourth to second place behind Value Iteration.")
 
 h2("8.4 Failure cases")
 figure("fig15_failure_cases.png", 17, "Three failure cases. (a, b) Percentage of the 20 training seeds whose frozen "
@@ -1103,8 +1131,9 @@ para("`python robustness.py` re-creates every number in this section from the sa
      "`robustness_summary.csv`, `robustness_oracle.csv` and `robustness_failures.json` (failure cases and the Value "
      "Iteration seed check). The frozen policies themselves are in `results/runs/` and were saved before the variants "
      "existed (see the git history).")
-para("Limitations: each variant is tested at one severity level, and the Value Iteration seeds differ only in their "
-     "starting values, so their spread is small by design. The main lesson is that tabular agents generalise only as "
+para("Limitations: each variant is tested at one severity level. Value Iteration is a deterministic planner, so its "
+     "20 seeds differ only in their starting values and all act the same in every reachable state; its spread comes "
+     "only from the different episode blocks, while the learners' spread also includes training randomness. The main lesson is that tabular agents generalise only as "
      "far as their training data reached: exploring more start states during training (the 'exploring starts' idea "
      "from Monte Carlo control) would be the natural fix for the biggest failure.")
 
