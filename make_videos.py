@@ -7,7 +7,7 @@ Record videos of the agents (run after run_experiments.py).
    episode. The side panel shows the training episode, the live return and a
    mini learning curve, so you can watch the agent improve over its lifetime.
 2. Final comparison -- media/final_comparison.gif / .mp4
-   The four trained agents play the same episode side by side.
+   The five trained agents play the same episode side by side.
 
 Usage:  python make_videos.py            (headless, no window needed)
 """

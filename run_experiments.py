@@ -5,7 +5,7 @@ Protocol (identical for all methods)
 ------------------------------------
 * Same environment, reward design, discount factor (gamma = 0.99) and time limit.
 * Value Iteration: run to convergence (theta = 1e-8) with the known model.
-  It is deterministic, so it is repeated 5 times only to measure run time.
+  It is deterministic, so it is repeated 20 times only to measure run time.
 * Q-learning, SARSA, REINFORCE, Actor-Critic: 3000 training episodes each,
   20 independent runs (TRAIN_SEEDS). The policy at the END of training is evaluated; no
   checkpoint is picked by looking at evaluation results.

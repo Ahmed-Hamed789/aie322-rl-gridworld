@@ -26,13 +26,14 @@ import time
 
 import numpy as np
 
+from ..config import GAMMA
 from ..evaluation import greedy_matrix, start_value
 from .reinforce import softmax_rows
 
 
 class ActorCriticAgent:
     def __init__(self, n_obs: int, n_actions: int, alpha_theta: float = 0.1,
-                 alpha_w: float = 0.1, entropy_beta: float = 0.0, gamma: float = 0.99,
+                 alpha_w: float = 0.1, entropy_beta: float = 0.0, gamma: float = GAMMA,
                  seed: int = 0):
         self.theta = np.zeros((n_obs, n_actions))   # actor parameters
         self.w = np.zeros(n_obs)                    # critic V(s)

@@ -36,6 +36,7 @@ import time
 
 import numpy as np
 
+from ..config import GAMMA
 from ..evaluation import greedy_matrix, start_value
 
 
@@ -47,7 +48,7 @@ def softmax_rows(x: np.ndarray) -> np.ndarray:
 
 class ReinforceAgent:
     def __init__(self, n_obs: int, n_actions: int, alpha_theta: float = 0.2,
-                 alpha_w: float = 0.1, entropy_beta: float = 0.0, gamma: float = 0.99,
+                 alpha_w: float = 0.1, entropy_beta: float = 0.0, gamma: float = GAMMA,
                  seed: int = 0):
         self.theta = np.zeros((n_obs, n_actions))   # policy parameters
         self.w = np.zeros(n_obs)                    # baseline V(s)

@@ -23,12 +23,13 @@ import time
 
 import numpy as np
 
+from ..config import GAMMA
 from ..evaluation import greedy_matrix, start_value
 
 
 class TDAgent:
     def __init__(self, n_obs: int, n_actions: int, method: str = "qlearning",
-                 alpha: float = 0.2, gamma: float = 0.99, eps_start: float = 1.0,
+                 alpha: float = 0.2, gamma: float = GAMMA, eps_start: float = 1.0,
                  eps_end: float = 0.05, eps_decay_frac: float = 0.6, seed: int = 0):
         assert method in ("qlearning", "sarsa")
         self.method = method
@@ -71,7 +72,7 @@ def train_td(env, n_episodes: int, seed: int, method: str = "qlearning",
     Episode i uses environment seed  seed * 1_000 + i  (never overlaps with
     the evaluation seeds, which start at config.EVAL_SEED_OFFSET).
     """
-    agent = TDAgent(env.n_obs, env.n_actions, method=method, gamma=hp.pop("gamma", 0.99),
+    agent = TDAgent(env.n_obs, env.n_actions, method=method, gamma=hp.pop("gamma", GAMMA),
                     seed=seed, **hp)
     returns, lengths, successes = [], [], []
     curve_x, curve_y, snapshots = [], [], {}
