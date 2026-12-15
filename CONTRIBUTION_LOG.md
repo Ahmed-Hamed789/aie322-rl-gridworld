@@ -1,8 +1,18 @@
 # Contribution Log
 
 **Project:** Coin-Collector Gridworld (AIE322 Advanced Machine Learning, Fall 2026)
-**Team:** individual project. All tasks below were done by the single team member.
-**Member:** Taher Awad, student ID 21100797
+**Team:** Group 24 (6 members)
+
+| Member | Student ID |
+|---|---|
+| Taher Abdelbary Abdelmalek Awad | 21100797 |
+| Ahmed Mohamed Abdelhady | 20100453 |
+| Mohamed Amr Mohamed Abdelraof | 21100811 |
+| Ahmed Yehia Salem Ali | 21100913 |
+| Yousef Tarek Mohamed Ahmed Elshafie | 22101359 |
+| Ahmed Hamed Abdelaziz Alsayed Mohamed | 20100316 |
+
+Individual contributions are to be confirmed by the team.
 
 Each task lists its evidence: the files it produced and the git commit that added them. Run `git show <commit>` to see the exact changes.
 
