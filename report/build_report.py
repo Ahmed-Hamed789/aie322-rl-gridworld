@@ -15,6 +15,7 @@ from docx import Document
 from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
@@ -26,6 +27,7 @@ from gridrl import config as C  # noqa: E402
 FIG = os.path.join(ROOT, "figures")
 RES = os.path.join(ROOT, "results")
 OUT = os.path.join(ROOT, "report", "AIE322_RL_Gridworld_Report.docx")
+REPO_URL = "https://github.com/Ahmed-Hamed789/aie322-rl-gridworld"
 GROUP = [
     ("Taher Abdelbary Abdelmalek Awad", "21100797", "Project design and integration"),
     ("Ahmed Mohamed Abdelhady", "20100453", "Environment tests and Value Iteration"),
@@ -309,6 +311,16 @@ doc.add_paragraph()
 para("Group 24, section B2C", WD_ALIGN_PARAGRAPH.CENTER, size=14, color=NAVY)
 for member, student_id, _ in GROUP:
     para(f"{member}   ({student_id})", WD_ALIGN_PARAGRAPH.CENTER, space_after=2, size=11)
+p = para("Private GitHub repository\n", WD_ALIGN_PARAGRAPH.CENTER, size=10, color=GREY)
+p.paragraph_format.space_before = Pt(10)
+link = OxmlElement("w:hyperlink")
+link.set(qn("r:id"), p.part.relate_to(REPO_URL, RT.HYPERLINK, is_external=True))
+run = p.add_run(REPO_URL)
+run.font.size = Pt(10)
+run.font.color.rgb = NAVY
+run.underline = True
+link.append(run._r)
+p._p.append(link)
 doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
 # ---------------------------------------------------------------------------
