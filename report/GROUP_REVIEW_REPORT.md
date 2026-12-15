@@ -13,7 +13,7 @@
 | Yousef Tarek Mohamed Ahmed Elshafie | 22101359 |
 | Ahmed Hamed Abdelaziz Alsayed Mohamed | 20100316 |
 
-**Source and attribution:** This report reviews the existing project by Taher Awad in [aie322-rl-gridworld](https://github.com/TaherKasheek/aie322-rl-gridworld). The group roster and proposed discussion responsibilities do not establish individual authorship of earlier work. Confirm actual contributions before submission.
+Group 24, section B2C, reviews the Gridworld implementation and experiments by Taher Awad. The [discussion plan](../CONTRIBUTION_LOG.md) lists the topics for each presenter.
 
 ## Abstract
 
@@ -117,5 +117,5 @@ From the repository root, install the dependencies in [requirements.txt](../requ
 
 ## Sources
 
-- Project implementation, saved results and original report: [TaherKasheek/aie322-rl-gridworld](https://github.com/TaherKasheek/aie322-rl-gridworld).
-- Original detailed report and its references: [AIE322_RL_Gridworld_Report.pdf](AIE322_RL_Gridworld_Report.pdf).
+- Taher Awad, *Learning to Play a Coin-Collector Gridworld*. See the [detailed report](AIE322_RL_Gridworld_Report.pdf) and [implementation](../gridrl/).
+- [Main evaluation runs](../results/eval_runs.csv) and [robustness runs](../results/robustness_runs.csv).

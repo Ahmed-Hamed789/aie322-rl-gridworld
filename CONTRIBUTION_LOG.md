@@ -1,7 +1,7 @@
 # Contribution Log
 
 **Project:** Coin-Collector Gridworld (AIE322 Advanced Machine Learning, Fall 2026)
-**Team:** Group 24 (6 members)
+**Team:** Group 24, section B2C (6 members)
 
 | Member | Student ID |
 |---|---|
@@ -12,20 +12,22 @@
 | Yousef Tarek Mohamed Ahmed Elshafie | 22101359 |
 | Ahmed Hamed Abdelaziz Alsayed Mohamed | 20100316 |
 
-Individual contributions are to be confirmed by the team.
+## Presentation plan
 
-## Proposed discussion and review responsibilities
+The [speaker notes](presentation/SPEAKER_NOTES.md) follow this order. The task numbers refer to the project history below.
 
-These allocations are a preparation plan, not a record of who originally performed the work. The team should confirm actual contributions before submission.
+| Presenter | Slides | Tasks to review | Discussion |
+|---|---|---|---|
+| Taher Awad | 1–2, 23–24 | 1, 14, 15, 20 | Introduce the research question and connect the results to the design. |
+| Ahmed Hamed | 3, 20–21 | 10, 12, 13 | Show the game rules, play the demo and explain the score. |
+| Ahmed Mohamed Abdelhady | 4–7, 22 | 2, 3 | Explain states, transitions, tests and model-based planning. |
+| Mohamed Amr Abdelraof | 8, 11–12, 15 | 4, 6, 11 | Contrast Q-learning and SARSA and interpret the results and routes. |
+| Ahmed Yehia Ali | 9, 13–14 | 5, 16, 18 | Explain policy gradients, learning curves and the failed REINFORCE runs. |
+| Yousef Elshafie | 10, 16–19 | 7–9, 17, 19, 21–22 | Explain tuning, evaluation, ablations and frozen policies. |
 
-| Member | Suggested responsibility | What to explain |
-|---|---|---|
-| Taher Abdelbary Abdelmalek Awad | Overall design and integration | Gridworld model, design decisions, and project structure. |
-| Ahmed Mohamed Abdelhady | Environment and Value Iteration | States, rewards, transitions, environment tests, and model-based planning. |
-| Mohamed Amr Mohamed Abdelraof | Temporal-difference methods | Q-learning, SARSA, exploration, and the difference between on-policy and off-policy updates. |
-| Ahmed Yehia Salem Ali | Policy-gradient methods | REINFORCE, Actor-Critic, the baseline, and the observed unstable runs. |
-| Yousef Tarek Mohamed Ahmed Elshafie | Experiments and robustness | Evaluation protocol, confidence intervals, ablations, and the frozen-policy tests. |
-| Ahmed Hamed Abdelaziz Alsayed Mohamed | Visual demonstration and presentation | Explain the map, rewards, how to run the demo, and the main results table. |
+## Implementation history
+
+Taher Awad developed the original implementation and experiments. The entries below document that work. The presentation plan assigns each member a topic for discussion.
 
 Each task lists its evidence: the files it produced and the git commit that added them. Run `git show <commit>` to see the exact changes.
 

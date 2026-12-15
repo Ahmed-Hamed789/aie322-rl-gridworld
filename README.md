@@ -1,6 +1,12 @@
 # Coin-Collector Gridworld: RL from scratch
 
-Course project for **AIE322 Advanced Machine Learning** (Alamein International University, Fall 2026), by **Taher Awad** (21100797).
+**Group 24, B2C**
+
+AIE322 Advanced Machine Learning, Alamein International University, Fall 2026
+
+[Group members and discussion topics](CONTRIBUTION_LOG.md) · [Report](report/AIE322_RL_Gridworld_Report.pdf) · [PowerPoint](presentation/AIE322_RL_Gridworld_Slides.pptx) · [Speaker notes](presentation/SPEAKER_NOTES.md)
+
+This group presentation examines the original Gridworld study by Taher Awad. The main question is whether a policy that succeeds from one corner can still reach the goal from an unfamiliar square.
 
 The project is a small, slippery 2D game. An agent must reach a goal, collect coins on the way, and avoid walls and traps. Three families of reinforcement-learning methods are implemented **from scratch in NumPy** and compared under one shared protocol:
 
@@ -11,9 +17,7 @@ The project is a small, slippery 2D game. An agent must reach a goal, collect co
 | Policy Gradient | One-step Actor-Critic | [`gridrl/agents/actor_critic.py`](gridrl/agents/actor_critic.py) |
 | Policy Gradient | REINFORCE with baseline and entropy bonus | [`gridrl/agents/reinforce.py`](gridrl/agents/reinforce.py) |
 
-A six-member review group roster and proposed discussion plan are in [`CONTRIBUTION_LOG.md`](CONTRIBUTION_LOG.md). The group's review report is in [`report/GROUP_REVIEW_REPORT.md`](report/GROUP_REVIEW_REPORT.md).
-
-The original full report is in [`report/AIE322_RL_Gridworld_Report.pdf`](report/AIE322_RL_Gridworld_Report.pdf) (Word version: [`.docx`](report/AIE322_RL_Gridworld_Report.docx)). The presentation is in [`presentation/AIE322_RL_Gridworld_Slides.pptx`](presentation/AIE322_RL_Gridworld_Slides.pptx), which includes speaker notes and animated demos. It is also available as a [PDF](presentation/AIE322_RL_Gridworld_Slides.pdf), and the notes alone are in [`presentation/SPEAKER_NOTES.md`](presentation/SPEAKER_NOTES.md).
+The [editable report](report/AIE322_RL_Gridworld_Report.docx) includes the experiment settings and a worked demo. See the [short report](report/GROUP_REVIEW_REPORT.md) for a summary or the [slide PDF](presentation/AIE322_RL_Gridworld_Slides.pdf) for a static copy.
 
 ![Trained agents playing the same held-out episode](media/final_comparison.gif)
 
@@ -47,9 +51,9 @@ Each method is evaluated on the same **200 held-out episodes**. Results are the 
 | REINFORCE | 0.44 ± 4.26 | 38.4 ± 20.4% | 1.7 s | 42k |
 
 - **Value Iteration** finds the optimal policy in 72 sweeps.
-- **Q-learning, SARSA and Actor-Critic are statistically tied** with each other and with Value Iteration. Welch's t-tests with Holm correction find no significant difference in return or success rate ([`results/significance.csv`](results/significance.csv)).
+- **Q-learning, SARSA and Actor-Critic finished within 0.20 points of the planning baseline.** The planned tests among these four methods found no significant difference in return or success rate after Holm correction ([`results/significance.csv`](results/significance.csv)).
 - **Actor-Critic learns fastest.** The median run's greedy policy reaches 95% of the optimal value after 450 episodes, compared with 700 for Q-learning and 1,450 for SARSA. It is also the least sensitive to its hyper-parameters. 3 of its 20 runs settle on a slightly riskier route just below that 95% mark.
-- **REINFORCE is significantly worse** than every other method (p < 0.001). Only 9 of its 20 runs learn to reach the goal. The rest converge to a local optimum that deliberately ends episodes in a trap. More training helps only partly: with 10k episodes success rises from 38% to 57%. The Actor-Critic uses the same policy but judges each action by the critic's TD error instead of the whole episode's return, and all 20 of its runs succeed.
+- **REINFORCE had the lowest mean return.** The tests compared it directly with Q-learning and Actor-Critic. Both differences were significant (adjusted p < 0.001). Only 9 of its 20 runs learn to reach the goal. The rest converge to a local optimum that deliberately ends episodes in a trap. More training helps only partly: with 10k episodes success rises from 38% to 57%. The Actor-Critic uses the same policy but judges each action by the critic's TD error instead of the whole episode's return, and all 20 of its runs succeed.
 
 <img src="figures/fig05_learning_curves.png" alt="Learning curves">
 
@@ -86,7 +90,7 @@ Success rate (mean ± 95% CI over 20 seeds):
 | Actor-Critic (stochastic) | 96.6 ± 2.1% | 30.9 ± 2.2% | 79.5 ± 5.2% | 96.6 ± 2.1% |
 | REINFORCE (stochastic) | 37.8 ± 20.1% | 15.2 ± 6.2% | 21.5 ± 11.9% | 37.8 ± 20.1% |
 
-- **Value Iteration is the most robust.** It planned an action for every state. Even frozen, it matches the re-planned oracle within its confidence interval, with exact regret ≤ 0.02.
+- **Value Iteration was the most robust.** Its exact regret stayed below 0.02 with random starts and higher slip. When coins paid nothing, regret rose to 0.42.
 - **Random starts break every learning method.** The learners only know the states they visited. A cell on their own route, entered with no coins collected yet, is a state they never saw.
   - Greedy policies then loop on a default action until the time limit.
   - Stochastic policies wander at random. That ends sooner, usually in a trap, so it costs less return.

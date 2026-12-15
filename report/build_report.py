@@ -26,7 +26,14 @@ from gridrl import config as C  # noqa: E402
 FIG = os.path.join(ROOT, "figures")
 RES = os.path.join(ROOT, "results")
 OUT = os.path.join(ROOT, "report", "AIE322_RL_Gridworld_Report.docx")
-REPO_URL = "https://github.com/TaherKasheek/aie322-rl-gridworld"
+GROUP = [
+    ("Taher Abdelbary Abdelmalek Awad", "21100797", "Project design and integration"),
+    ("Ahmed Mohamed Abdelhady", "20100453", "Environment tests and Value Iteration"),
+    ("Mohamed Amr Mohamed Abdelraof", "21100811", "Q-learning and SARSA"),
+    ("Ahmed Yehia Salem Ali", "21100913", "REINFORCE and Actor-Critic"),
+    ("Yousef Tarek Mohamed Ahmed Elshafie", "22101359", "Evaluation, ablations and robustness"),
+    ("Ahmed Hamed Abdelaziz Alsayed Mohamed", "20100316", "Game rules and live demonstration"),
+]
 
 NAVY = RGBColor(0x1F, 0x3A, 0x5F)
 GREY = RGBColor(0x52, 0x51, 0x4E)
@@ -204,6 +211,10 @@ def table(headers, rows, widths_cm, caption, font=9, align_right_from=1):
     cap.paragraph_format.space_after = Pt(3)
     t = doc.add_table(rows=1, cols=len(headers))
     t.style = "Table Grid"
+    t.autofit = False
+    for col, width in zip(t.columns, widths_cm):
+        col.width = Cm(width)
+    t.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     for i, h in enumerate(headers):
         c = t.rows[0].cells[i]
@@ -214,7 +225,9 @@ def table(headers, rows, widths_cm, caption, font=9, align_right_from=1):
         run.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
         set_cell_shading(c, "1F3A5F")
     for k, row in enumerate(rows):
-        cells = t.add_row().cells
+        tr = t.add_row()
+        tr._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        cells = tr.cells
         for i, v in enumerate(row):
             cells[i].text = ""
             add_runs(cells[i].paragraphs[0], str(v), size=font)
@@ -279,8 +292,7 @@ run.font.color.rgb = GREY
 # ---------------------------------------------------------------------------
 # title page
 # ---------------------------------------------------------------------------
-for _ in range(3):
-    doc.add_paragraph()
+doc.add_paragraph()
 para("Alamein International University — Faculty of Computer Science & Engineering",
      WD_ALIGN_PARAGRAPH.CENTER, size=11, color=GREY)
 para("AIE322 Advanced Machine Learning — Course Project, Fall 2026", WD_ALIGN_PARAGRAPH.CENTER, size=11, color=GREY)
@@ -292,10 +304,11 @@ para("Value Iteration, Q-learning / SARSA, REINFORCE and Actor-Critic implemente
 doc.add_paragraph()
 p = doc.add_paragraph()
 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-p.add_run().add_picture(os.path.join(FIG, "fig01_layout.png"), width=Cm(8.5))
+p.add_run().add_picture(os.path.join(FIG, "fig01_layout.png"), width=Cm(7.2))
 doc.add_paragraph()
-para("Student: Taher Awad   ·   ID: 21100797", WD_ALIGN_PARAGRAPH.CENTER, size=12)
-para(f"Source code: {REPO_URL}", WD_ALIGN_PARAGRAPH.CENTER, size=10, color=GREY)
+para("Group 24, section B2C", WD_ALIGN_PARAGRAPH.CENTER, size=14, color=NAVY)
+for member, student_id, _ in GROUP:
+    para(f"{member}   ({student_id})", WD_ALIGN_PARAGRAPH.CENTER, space_after=2, size=11)
 doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
 # ---------------------------------------------------------------------------
@@ -347,24 +360,17 @@ EP_RF, NRF = episodes_to("reinforce")
 h1("Abstract")
 vi_ret = S("Value Iteration", "mean_return")
 para(
-    "We designed a small, slippery 2D gridworld in which an agent must reach a goal while collecting coins and "
-    "avoiding walls and traps, formulated it as a Markov Decision Process (MDP), and solved it with three families "
-    "of reinforcement-learning methods written from scratch in NumPy: Dynamic Programming (Value Iteration), "
-    "Temporal-Difference control (Q-learning, plus SARSA) and Policy Gradient (REINFORCE with a baseline, and a "
-    "one-step Actor-Critic). All methods share the same game, reward design and discount factor; the sample-based "
-    f"methods get the same budget of {C.TRAIN_EPISODES:,} training episodes and are repeated over {N_RUNS} "
-    f"independent runs, and every trained agent is evaluated on the same {C.EVAL_EPISODES} held-out episodes. "
-    f"Value Iteration finds the optimal policy in {VI_SWEEPS} sweeps (average return {vi_ret:.2f}, success "
-    f"{S('Value Iteration', 'mean_success', 100):.1f}%). Q-learning ({pmci('Q-learning', 'mean_return')}), SARSA "
-    f"({pmci('SARSA', 'mean_return')}) and the Actor-Critic ({pmci('Actor-Critic (greedy)', 'mean_return')}, mean "
-    "± 95% CI) all reach near-optimal policies and are not statistically different from each other or from Value "
-    "Iteration (Welch's t-tests with Holm correction). The Actor-Critic learns fastest: its median run reaches 95% "
-    f"of the optimal value after {EP_AC} episodes, against {EP_Q} for Q-learning. REINFORCE is significantly worse ({pmci('REINFORCE (greedy)', 'mean_return')}): "
-    f"only {len(RF_OK)} of {len(RF_RUNS)} runs learn to reach the goal, while the rest converge to a local optimum "
-    "that deliberately ends the episode in a trap. Ablations show how the coin bitmask in the state, the reward "
-    "terms and the slip probability shape the learned behaviour. In the optional robustness bonus, frozen agents "
-    "are tested on three unseen variants of the game: Value Iteration stays robust, while every learning method "
-    "collapses when episodes start in states it never visited.")
+    "Is a policy that reaches the goal from one corner of a grid any good from the other side? "
+    "This study compares five methods on an 8 × 8 map where a sideways slip can send the agent into a trap. "
+    f"Value Iteration uses the transition model and reaches a mean return of {vi_ret:.2f} in the main evaluation. "
+    f"Each of the four learning methods trains for {C.TRAIN_EPISODES:,} episodes per run. Across {N_RUNS} runs, "
+    f"Q-learning averages {pmci('Q-learning','mean_return')}, SARSA {pmci('SARSA','mean_return')} and "
+    f"Actor-Critic {pmci('Actor-Critic (greedy)','mean_return')} (mean ± 95% confidence interval). "
+    f"Actor-Critic reaches 95% of the optimal discounted value after a median of {EP_AC} episodes. "
+    f"Only {len(RF_OK)} of {len(RF_RUNS)} greedy REINFORCE policies reach the goal in more than half of their tests. "
+    "A separate experiment freezes each policy and changes the starting position. Q-learning’s success rate "
+    "falls from 98.9% to 39.8%, while Value Iteration still succeeds about 94% of the time. "
+    "The fixed start hides how little some policies have learned about the rest of the board.")
 
 # ---------------------------------------------------------------------------
 # 1. objective and game
@@ -375,7 +381,7 @@ para("The goal of the project is to design a small game environment, specify it 
      "learning (RL) problem, implement three different RL approaches from scratch, and compare how well, how "
      "fast and how reliably each one learns a policy for the same game.")
 h2("1.2 The Coin-Collector Gridworld")
-para("We chose the **Gridworld** option because it can be described exactly as a finite MDP, which Dynamic "
+para("The **Gridworld** setting works well because it can be described exactly as a finite MDP, which Dynamic "
      "Programming requires, while still being rich enough for interesting behaviour. The world is an 8 × 8 grid "
      "(Figure 1) containing:")
 bullet("**Start (S)** at the top-left corner, where every episode begins.")
@@ -466,7 +472,7 @@ para("All methods are tabular (one entry per state or state–action pair) and w
      "factor and done = 1 if the transition terminated the episode.")
 h2("3.1 Dynamic Programming: Value Iteration")
 para("Value Iteration (Sutton & Barto, 2018, §4.4) repeatedly applies the Bellman optimality backup to every "
-     "state using the known model. We use synchronous sweeps (all states updated from the previous V):")
+     "state using the known model. The algorithm uses synchronous sweeps (all states updated from the previous V):")
 equation("Qₖ(s,a) = Σ p(s′,r | s,a) · [ r + γ (1 − done) Vₖ(s′) ]     (sum over s′, r)", "1")
 equation("Vₖ₊₁(s) = maxₐ Qₖ(s,a)", "2")
 para(f"Iteration stops when maxₛ |Vₖ₊₁(s) − Vₖ(s)| < θ = {C.VALUE_ITERATION['theta']:g}. The policy is greedy "
@@ -525,7 +531,7 @@ table(["", "Value Iteration", "Q-learning / SARSA", "REINFORCE", "Actor-Critic"]
 h1("4. Implementation Structure and Training Setup")
 h2("4.1 Code structure")
 para(f"The code (Python 3, NumPy, Matplotlib, Pygame; SciPy only for the statistical tests) is organised into small "
-     f"modules; the repository is at {REPO_URL}.")
+     "modules. The README lists the commands for running each experiment.")
 table(["File", "Responsibility"],
       [["gridrl/config.py", "Layout, rewards, dynamics, protocol and all hyper-parameters in one place"],
        ["gridrl/env.py", "GridWorld environment: reset/step interface and exact transition model"],
@@ -595,7 +601,7 @@ h2("5.1 Evaluation protocol")
 bullet(f"Each trained agent plays the **same {C.EVAL_EPISODES} evaluation episodes** (environment seeds "
        f"{C.EVAL_SEED_OFFSET:,} + 0…199), which were never used in training or tuning. The final policy is "
        "evaluated; no checkpoint is selected using these episodes.")
-bullet("Policies are evaluated greedily (argmax), without exploration. For the two policy-gradient methods we also "
+bullet("Policies are evaluated greedily (argmax), without exploration. For the two policy-gradient methods the results also "
        "report the stochastic policy they actually learned.")
 bullet("Metrics: average total (undiscounted) reward per episode, goal-reaching rate, trap rate, coins collected, "
        "episode length, training time and number of environment steps used.")
@@ -604,11 +610,11 @@ bullet("In addition, **V^π(s₀)**, the exact expected *discounted* return of a
        "which makes it ideal for convergence curves. It is lower than the average reward because it is discounted.")
 h2("5.2 Statistical analysis")
 para(f"The unit of analysis is **one training run**. Each run is summarised by its average over the "
-     f"{C.EVAL_EPISODES} evaluation episodes, giving {N_RUNS} independent values per method. We report their mean "
+     f"{C.EVAL_EPISODES} evaluation episodes, giving {N_RUNS} independent values per method. The tables give their mean "
      f"with a **95% confidence interval** (Student t, {N_RUNS - 1} degrees of freedom); the sample standard "
      "deviation and the range are saved in `results/summary.csv` and quoted in the text where they matter. Methods are compared with **Welch's t-test** (Welch, 1947), which does not assume "
      "equal variances; this matters here because REINFORCE's spread is about 30 times larger than Q-learning's. "
-     "We run seven planned comparisons per metric and correct their p-values with the **Holm–Bonferroni** method "
+     "The analysis adjusts seven planned comparisons per metric using the **Holm–Bonferroni** method "
      "(Holm, 1979). A difference is called significant when the adjusted p < 0.05. The evaluation episodes within "
      "one run are not used as the sample size, because they all measure the same trained policy.")
 h2("5.3 Main results")
@@ -646,14 +652,14 @@ para(f"**Value Iteration** reaches the optimum by construction: average reward "
      "The optimal policy collects coins 2 and 3 and **skips coin 1**: the detour to the top-right corner costs more "
      "in step penalties and discounting than the +3 it gives.")
 para(f"**Q-learning, SARSA and the Actor-Critic all come close to that optimum**, and Table 6 shows that none of "
-     f"the differences between them, or between them and Value Iteration, is statistically significant. For "
+     f"the tested differences among these methods and the planning baseline reached significance. For "
      f"example, Q-learning vs SARSA: {sig_text('mean_return', 'Q-learning', 'SARSA')}; Q-learning vs Actor-Critic: "
      f"{sig_text('mean_return', 'Q-learning', 'Actor-Critic')}. The tiny gap to the optimum that does exist shows up "
      "in the noise-free exact value V^π(s₀) and in the spread across runs: Q-learning is the most consistent "
      f"(sd {S('Q-learning', 'mean_return_sd'):.2f}), while SARSA and the Actor-Critic occasionally learn a route "
      f"that passes closer to a trap (worst run: {100 * S('SARSA', 'mean_success_min'):.0f}% and "
      f"{100 * S('Actor-Critic (greedy)', 'mean_success_min'):.0f}% success).")
-para(f"**REINFORCE is significantly worse than every other method** "
+para(f"**REINFORCE scored significantly below Q-learning and Actor-Critic** "
      f"({sig_text('mean_return', 'Actor-Critic', 'REINFORCE')} against the Actor-Critic). Only {len(RF_OK)} of "
      f"{len(RF_RUNS)} runs learn to reach the goal ({min(float(r['mean_success']) for r in RF_OK) * 100:.0f}–"
      f"{max(float(r['mean_success']) for r in RF_OK) * 100:.0f}% success); the other {len(RF_BAD)} converge to a "
@@ -670,7 +676,7 @@ figure("fig05_learning_curves.png", 16.5, f"Learning curves (mean and 95% CI ove
        "training episodes themselves, which include exploration. (b) Exact value of the current greedy policy; "
        "dashed line: optimum from Value Iteration.")
 figure("fig06_success_curves.png", 11, "Fraction of training episodes that reach the goal.")
-para(f"We measure learning speed per run as the first checkpoint at which the greedy policy's exact value reaches "
+para(f"Learning speed for each run is measured by the first checkpoint at which the greedy policy's exact value reaches "
      f"95% of V∗(s₀), and report the median over runs. The **Actor-Critic learns fastest**: median {EP_AC} episodes "
      f"({NAC} of {N_RUNS} runs get there; the others settle on a slightly riskier route just below the mark). It is "
      f"followed by Q-learning (median {EP_Q}, {NQ}/{N_RUNS} runs) and SARSA (median {EP_SARSA}, {NS}/{N_RUNS} runs). "
@@ -788,15 +794,15 @@ h2("5.9 Which method performed best?")
 para("**Value Iteration performs best overall.** It gives the optimal policy with zero variance, in milliseconds, "
      "without a single environment sample. This is expected, because it is the only method given the full model "
      "of the game.")
-para("Among the **model-free** methods the statistics matter. **Q-learning, SARSA and the Actor-Critic are tied** "
+para("Among the **model-free** methods the statistics matter. **Q-learning, SARSA and Actor-Critic performed similarly** "
      "on final performance: none of their differences in return or success rate is significant after Holm "
      "correction. They differ in *how* they get there:")
 bullet("**Q-learning** gives the most consistent results across runs (smallest sd).")
 bullet(f"**The Actor-Critic** learns fastest (median {EP_AC} episodes to 95% of V∗) and is the least sensitive to its "
        "hyper-parameters, but costs the most CPU time per step.")
 bullet("**SARSA** is close behind but converges more slowly with its tuned learning rate.")
-para("**REINFORCE is clearly last** and significantly worse than all of them. The comparison of the two "
-     "policy-gradient methods shows the reason: high-variance Monte Carlo advantages combined with a reward "
+para("**REINFORCE had the lowest mean return.** The comparison of the two "
+     "policy-gradient methods suggests one explanation involving high-variance Monte Carlo advantages combined with a reward "
      "structure that makes an early trap look attractive. The ranking is specific to this setting. With an unknown "
      "model, Value Iteration cannot be used at all, and with very large or continuous state spaces tabular methods "
      "become impractical; actor-critic methods with function approximation are then usually the method of choice.")
@@ -810,15 +816,15 @@ bullet("**Policy collapse in REINFORCE.** With the first learning rate tried (α
        "a few episodes on a 'bump into the wall' action, after which the score function is almost zero and learning "
        "stops. Smaller step sizes then exposed the trap local optimum explained in Section 5.5. The entropy bonus "
        "helps but does not solve it. Switching the advantage estimate to the critic's TD error (the Actor-Critic) did.")
-bullet("**Drawing conclusions from few runs.** With our first 5 runs, Q-learning looked better than SARSA (12.70 vs "
+bullet("**Drawing conclusions from few runs.** In the first five runs, Q-learning looked better than SARSA (12.70 vs "
        "12.49) and REINFORCE looked like it succeeded half the time. With 20 runs and proper tests, the "
        f"Q-learning/SARSA gap is not significant and REINFORCE succeeds in only {len(RF_OK)} of {len(RF_RUNS)} runs. "
-       "Reporting confidence intervals and corrected tests stopped us from over-claiming.")
+       "The larger sample exposes the uncertainty in the smaller comparison.")
 bullet("**Making the state Markov.** A first design used the position only, which made coin rewards depend on hidden "
        "history. Adding the coin bitmask fixed this at the cost of an 8× larger state space.")
 bullet("**Fair comparison.** DP uses a model while the other methods use samples, so 'same training conditions' can "
-       "only mean the same game, rewards, γ and evaluation. We matched the episode budget of the sample-based "
-       "methods, tuned every method on separate seeds, and report environment steps as well as time.")
+       "only mean the same game, rewards, γ and evaluation. The experiment matched episode budgets across learning "
+       "methods, used separate seeds for tuning and recorded environment steps as well as time.")
 bullet("**Truncation vs termination.** Treating the 100-step time limit as a terminal state would wrongly teach the "
        "agent that the value after a time-out is zero; the TD and Actor-Critic updates bootstrap through truncation "
        "instead.")
@@ -833,18 +839,14 @@ bullet("The hyper-parameter search was a small grid tuned on 3 seeds; other sche
        "ε decay) or variants (Expected SARSA, n-step methods, eligibility traces) were not explored.")
 bullet("Training time is wall-clock time of a pure-Python implementation on one machine; it is indicative only.")
 h2("6.3 Conclusion")
-para("We built a slippery coin-collector gridworld with obstacles, collectibles and a goal, specified it as an MDP, "
-     "and implemented Value Iteration, Q-learning, SARSA, REINFORCE and a one-step Actor-Critic from scratch under a "
-     f"shared protocol with {N_RUNS} runs per method and proper statistical tests. With the model available, Value "
-     "Iteration solves the game optimally in milliseconds. Without it, Q-learning, SARSA and the Actor-Critic all "
-     "learn near-optimal policies that are statistically indistinguishable from each other; the Actor-Critic learns "
-     f"fastest and is the least sensitive to its hyper-parameters. REINFORCE succeeds in only {len(RF_OK)} of {len(RF_RUNS)} runs because its "
-     "Monte Carlo advantage estimates make a nearby trap look attractive. Replacing them with the critic's TD error "
-     "fixes this. The experiments show that the advantage estimator, the state representation (the coin mask), "
-     "the reward design and exploration matter at least as much as the family of algorithm. The optional robustness "
-     "study (Section 8) adds a second lesson: frozen on unseen variants of the game, Value Iteration stays close to "
-     "optimal because it planned for every state, while the learning methods only know the states they visited and "
-     "collapse when episodes start elsewhere.")
+para("For a fixed start and an unknown model, Q-learning is a reasonable choice on this map. Its mean return "
+     "was within 0.08 points of the planning baseline. Actor-Critic reached the learning threshold earlier, "
+     "which matters when the number of training episodes is limited. Short episodes can also be misleading. "
+     "Many REINFORCE runs used fewer steps because the agent fell into a trap early.")
+para("The strongest practical test was to move the starting cell. The agent could land on a familiar square "
+     "with an unfamiliar set of coins. A useful follow-up would train with random starts and measure whether "
+     "the extra coverage improves performance without reducing the score from the original corner.")
+
 h2("6.4 Relation to the course material")
 para("The project applies most of the course's tabular reinforcement-learning material (Sutton & Barto, 2018, as "
      "followed in the lectures) and goes beyond it in two places: policy-gradient methods and statistical testing.")
@@ -898,30 +900,19 @@ for r in refs:
 # ---------------------------------------------------------------------------
 # 7. contribution
 # ---------------------------------------------------------------------------
-h1("7. Contribution Table")
-para("This project was completed **individually**: all design, implementation, experiments, analysis and writing "
-     "were done by the single team member. The table lists each work package and the evidence of completion; the "
-     "git history of the repository records when each part was committed.")
-table(["Work package", "Tasks", "Evidence"],
-      [["Environment design", "Game choice, MDP specification, reward design, diagrams",
-        "Sections 1–2, Figures 1–3, gridrl/env.py, gridrl/config.py"],
-       ["Environment implementation & tests", "reset/step API, exact model, sanity tests",
-        "gridrl/env.py, tests/test_env.py"],
-       ["Dynamic Programming", "Value Iteration and convergence tracking", "gridrl/agents/value_iteration.py"],
-       ["Temporal-Difference", "Q-learning and SARSA", "gridrl/agents/td.py"],
-       ["Policy Gradient", "REINFORCE with baseline and entropy bonus; one-step Actor-Critic",
-        "gridrl/agents/reinforce.py, gridrl/agents/actor_critic.py"],
-       ["Experiments & statistics", f"Tuning, {N_RUNS}-run experiments, Welch tests, ablations",
-        "tune.py, run_experiments.py, gridrl/stats.py, ablations.py, results/*.csv"],
-       ["Visualisation", "Figures, Pygame demo, training-progress videos",
-        "make_figures.py, play.py, make_videos.py, figures/, media/"],
-       ["Bonus: robustness", "Held-out variants, frozen-policy tests, failure analysis",
-        "robustness.py, make_robustness_figures.py, results/robustness_*, Section 8"],
-       ["Report & documentation", "This report, presentation and speaker notes, README, work log",
-        "report/, presentation/, README.md, CONTRIBUTION_LOG.md"]],
-      [3.8, 5.6, 6.6], "Contribution table (individual project).", align_right_from=9)
+h1("7. Project work and group discussion")
+para("Taher Awad developed the original implementation and experiments. The table assigns each part of the "
+     "discussion to a member of Group 24. The contribution log lists the implementation files and commits.")
+table(["Presenter", "Discussion topic", "Example to explain"],
+      [[name, topic, example] for (name, _, topic), example in zip(GROUP, [
+          "Why a coin can be worth skipping",
+          "How a slip changes the next state",
+          "How the two updates treat exploration",
+          "Why a short route into a trap can look attractive",
+          "Why random starts change the ranking",
+          "How two coins and two bumps produce a score of 13",
+      ])], [5.5, 5.0, 5.9], "Group 24 discussion plan.", align_right_from=9)
 
-# ---------------------------------------------------------------------------
 # 8. bonus: robustness
 # ---------------------------------------------------------------------------
 import json as _json
@@ -985,7 +976,7 @@ table(["Condition", "What changes", "Everything else"],
        ["(ii) Slip 0.3", "Each move slips sideways with probability 0.3 instead of 0.1", "Same start and rewards"],
        ["(iii) Coin reward 0", "Coins pay 0 instead of +3", "Same start and dynamics"]],
       [3.4, 8.4, 4.2], "Held-out test variants (config.ROBUSTNESS_VARIANTS).", font=8.5, align_right_from=9)
-para("For variant (iii) we chose a reward of 0 rather than a smaller reduction on purpose: with coins at +1 the "
+para("Variant (iii) sets the reward to zero. With coins at +1 the "
      "optimal route does not change at all (the re-planned oracle still takes both coins), so a frozen policy would "
      "lose return only by arithmetic, which tests nothing. At 0 the optimal route skips a coin, so a frozen policy "
      f"can actually be wrong; the exact regret against the oracle (Table {tab_no[0] + 4}) measures how wrong.")
@@ -1140,7 +1131,7 @@ para("Limitations: each variant is tested at one severity level. Value Iteration
 # ---------------------------------------------------------------------------
 # appendix
 # ---------------------------------------------------------------------------
-h1("Appendix A. How to Run")
+h1("Appendix A. How to Run").paragraph_format.page_break_before = True
 code_block([
     "pip install -r requirements.txt",
     "python tests/test_env.py       # environment tests (or: python -m pytest -q)",
@@ -1151,8 +1142,13 @@ code_block([
     "python make_videos.py          # media/ training-progress GIF/MP4 videos",
     "python robustness.py           # bonus: frozen agents on held-out variants (~35 s)",
     "python make_robustness_figures.py   # bonus figures 13-15",
-    "python play.py --method actor_critic   # live demo   (python play.py --human to play)",
+    "python play.py --method actor_critic --seed 0 --episodes 1 --fps 2",
+    "python play.py --human        # use the arrow keys",
 ])
+para("In the first Actor-Critic demonstration, the agent collects two coins in 20 moves. "
+     "It hits an obstacle on moves 7 and 13. The score is 10 for reaching the goal, plus 6 for the coins, "
+     "minus 2 for the moves and 1 for the two collisions. The total is 13. This single episode illustrates "
+     "the scoring rules. Table 5 reports the averages across runs.")
 h1("Appendix B. Videos")
 table(["File (media/)", "Content"],
       [["training_vi.gif / .mp4", "Value Iteration policy after sweeps 1, 2, 3, 5, … 72"],
@@ -1164,7 +1160,8 @@ table(["File (media/)", "Content"],
        ["final_comparison.gif / .mp4", "The five trained agents on the same held-out episode"]],
       [6.2, 9.8], "Recorded videos (all checkpoints play the same held-out evaluation episode).", align_right_from=9)
 
-doc.core_properties.author = "Taher Awad"
+doc.core_properties.author = "Group 24, B2C"
+doc.core_properties.comments = "Based on the original Gridworld study by Taher Awad."
 doc.core_properties.title = "Learning to Play a Coin-Collector Gridworld"
 doc.save(OUT)
 print("wrote", OUT)
