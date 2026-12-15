@@ -14,6 +14,19 @@
 
 Individual contributions are to be confirmed by the team.
 
+## Proposed discussion and review responsibilities
+
+These allocations are a preparation plan, not a record of who originally performed the work. The team should confirm actual contributions before submission.
+
+| Member | Suggested responsibility | What to explain |
+|---|---|---|
+| Taher Abdelbary Abdelmalek Awad | Overall design and integration | Gridworld model, design decisions, and project structure. |
+| Ahmed Mohamed Abdelhady | Environment and Value Iteration | States, rewards, transitions, environment tests, and model-based planning. |
+| Mohamed Amr Mohamed Abdelraof | Temporal-difference methods | Q-learning, SARSA, exploration, and the difference between on-policy and off-policy updates. |
+| Ahmed Yehia Salem Ali | Policy-gradient methods | REINFORCE, Actor-Critic, the baseline, and the observed unstable runs. |
+| Yousef Tarek Mohamed Ahmed Elshafie | Experiments and robustness | Evaluation protocol, confidence intervals, ablations, and the frozen-policy tests. |
+| Ahmed Hamed Abdelaziz Alsayed Mohamed | Visual demonstration and presentation | Explain the map, rewards, how to run the demo, and the main results table. |
+
 Each task lists its evidence: the files it produced and the git commit that added them. Run `git show <commit>` to see the exact changes.
 
 | # | Task | Requirement | Evidence (files) | Commit |
