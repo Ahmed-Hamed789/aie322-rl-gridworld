@@ -11,7 +11,9 @@ The project is a small, slippery 2D game. An agent must reach a goal, collect co
 | Policy Gradient | One-step Actor-Critic | [`gridrl/agents/actor_critic.py`](gridrl/agents/actor_critic.py) |
 | Policy Gradient | REINFORCE with baseline and entropy bonus | [`gridrl/agents/reinforce.py`](gridrl/agents/reinforce.py) |
 
-The full report is in [`report/AIE322_RL_Gridworld_Report.pdf`](report/AIE322_RL_Gridworld_Report.pdf) (Word version: [`.docx`](report/AIE322_RL_Gridworld_Report.docx)). The presentation is in [`presentation/AIE322_RL_Gridworld_Slides.pptx`](presentation/AIE322_RL_Gridworld_Slides.pptx), which includes speaker notes and animated demos. It is also available as a [PDF](presentation/AIE322_RL_Gridworld_Slides.pdf), and the notes alone are in [`presentation/SPEAKER_NOTES.md`](presentation/SPEAKER_NOTES.md).
+A six-member review group roster and proposed discussion plan are in [`CONTRIBUTION_LOG.md`](CONTRIBUTION_LOG.md). The group's review report is in [`report/GROUP_REVIEW_REPORT.md`](report/GROUP_REVIEW_REPORT.md).
+
+The original full report is in [`report/AIE322_RL_Gridworld_Report.pdf`](report/AIE322_RL_Gridworld_Report.pdf) (Word version: [`.docx`](report/AIE322_RL_Gridworld_Report.docx)). The presentation is in [`presentation/AIE322_RL_Gridworld_Slides.pptx`](presentation/AIE322_RL_Gridworld_Slides.pptx), which includes speaker notes and animated demos. It is also available as a [PDF](presentation/AIE322_RL_Gridworld_Slides.pdf), and the notes alone are in [`presentation/SPEAKER_NOTES.md`](presentation/SPEAKER_NOTES.md).
 
 ![Trained agents playing the same held-out episode](media/final_comparison.gif)
 
